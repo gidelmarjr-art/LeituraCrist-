@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
+import Arrow from '../components/Arrow'
+import BookStage from '../components/BookStage'
 import CatalogStatus from '../components/CatalogStatus'
-import Cover from '../components/Cover'
 import { useAppData } from '../lib/AppData'
-import { isHttpUrl, normalize } from '../lib/books'
+import { clothStyle, isHttpUrl, normalize } from '../lib/books'
 import { usePageTitle } from '../lib/usePageTitle'
 import NotFound from './NotFound'
 
@@ -49,7 +50,7 @@ function validate(values, hasFile) {
 }
 
 // onSaved é usado pela página que tem só o formulário.
-export function Form({ book, onSaved }) {
+export function Form({ book, onSaved, heading, intro }) {
   const { books, categories, saveBook } = useAppData()
   const navigate = useNavigate()
   const [values, setValues] = useState(() => ({
@@ -60,7 +61,7 @@ export function Form({ book, onSaved }) {
   const [fileUrl, setFileUrl] = useState('')
   const [errors, setErrors] = useState({})
   const [busy, setBusy] = useState(false)
-  const title = book ? 'Editar livro' : 'Novo livro'
+  const title = heading ?? (book ? 'Editar livro' : 'Novo livro')
   usePageTitle(title)
 
   useEffect(() => {
@@ -73,7 +74,10 @@ export function Form({ book, onSaved }) {
     return () => URL.revokeObjectURL(url)
   }, [file])
 
-  const set = (field) => (event) => setValues({ ...values, [field]: event.target.value })
+  const set = (field) => (event) => {
+    setValues({ ...values, [field]: event.target.value })
+    if (errors[field]) setErrors({ ...errors, [field]: undefined })
+  }
 
   function chooseFile(event) {
     const chosen = event.target.files[0]
@@ -136,14 +140,19 @@ export function Form({ book, onSaved }) {
   const preview = { ...values, cover_url: fileUrl || values.cover_url }
 
   return (
-    <div className="wrap page form-page">
-      <div>
-        <h1>{title}</h1>
-        {onSaved && <p className="form-intro">Indique um livro cristão para o nosso acervo. Só título, autor e categoria são obrigatórios.</p>}
-        <form className="form" onSubmit={submit} noValidate>
+    <div className="split">
+      <BookStage
+        title={title}
+        text={intro ?? 'Veja ao lado como o livro vai aparecer enquanto você preenche.'}
+        book={preview}
+        category={categories.find((c) => c.id === values.category_id)}
+      />
+      <form className="panels" onSubmit={submit} noValidate>
+        <section className="panel a-up" style={{ '--d': '0.1s' }}>
+          <h2>O livro</h2>
           <div className="field">
             <label htmlFor="title">Título</label>
-            <input {...field('title')} maxLength={200} required />
+            <input {...field('title')} maxLength={200} autoComplete="off" required />
             {errorOf('title')}
             <div role="status">
               {sameTitle && <p className="hint">Já temos “{sameTitle.title}”, de {sameTitle.author}. Se for o mesmo livro, não precisa cadastrar de novo.</p>}
@@ -151,20 +160,25 @@ export function Form({ book, onSaved }) {
           </div>
           <div className="field">
             <label htmlFor="author">Autor</label>
-            <input {...field('author')} maxLength={200} required />
+            <input {...field('author')} maxLength={200} autoComplete="off" required />
             {errorOf('author')}
           </div>
-          <div className="field">
-            <label htmlFor="category_id">Categoria</label>
-            <select {...field('category_id')} required>
-              <option value="">Escolha</option>
-              {categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
-              <option value={OTHER}>Outra</option>
-            </select>
-            {errorOf('category_id')}
+        </section>
+
+        <fieldset className="panel a-up" style={{ '--d': '0.2s' }} aria-describedby={errors.category_id && 'category_id-error'}>
+          <legend>Categoria</legend>
+          <div className="chips">
+            {[...categories, { id: OTHER, name: 'Outra' }].map((c, i) => (
+              <label key={c.id} className="chip" style={clothStyle(c)}>
+                <input type="radio" name="category_id" value={c.id} id={i === 0 ? 'category_id' : undefined}
+                  checked={values.category_id === c.id} onChange={set('category_id')} required />
+                <span>{c.name}</span>
+              </label>
+            ))}
           </div>
+          {errorOf('category_id')}
           {values.category_id === OTHER && (
-            <div className="field">
+            <div className="field a-up">
               <label htmlFor="custom_category">Qual categoria?</label>
               <input {...field('custom_category')} list="custom-categories" maxLength={60} autoComplete="off" required />
               <datalist id="custom-categories">
@@ -173,50 +187,56 @@ export function Form({ book, onSaved }) {
               {errorOf('custom_category')}
             </div>
           )}
+        </fieldset>
+
+        <section className="panel a-up" style={{ '--d': '0.3s' }}>
+          <h2>Mais detalhes <small>opcional</small></h2>
           <div className="field">
-            <label htmlFor="synopsis">Sinopse (opcional)</label>
-            <textarea {...field('synopsis', true)} rows={7} maxLength={5000} />
+            <label htmlFor="synopsis">Sinopse</label>
+            <textarea {...field('synopsis', true)} rows={5} maxLength={5000} />
             <p className="hint" id="synopsis-hint">Conte do que o livro trata e para quem você o indica.</p>
           </div>
-          <fieldset>
-            <legend>Capa (opcional)</legend>
-            <div className="field">
-              <label htmlFor="file">Enviar imagem</label>
-              <input id="file" type="file" accept={IMAGE_TYPES.join(',')} onChange={chooseFile}
-                aria-describedby={`file-hint${errors.file ? ' file-error' : ''}`} aria-invalid={Boolean(errors.file)} />
-              <p className="hint" id="file-hint">{file ? `Escolhida: ${file.name}` : 'JPG, PNG ou WebP de até 3 MB.'}</p>
-              {errorOf('file')}
-            </div>
-            {!file && !embeddedCover && (
-              <div className="field">
-                <label htmlFor="cover_url">Ou endereço da imagem</label>
-                <input {...field('cover_url')} type="url" placeholder="https://" />
-                {errorOf('cover_url')}
-              </div>
-            )}
-            {(file || values.cover_url) && (
-              <button type="button" className="text-button" onClick={removeCover}>Remover capa</button>
-            )}
-          </fieldset>
           <div className="field">
-            <label htmlFor="external_url">Onde comprar ou ler (opcional)</label>
+            <label htmlFor="external_url">Onde comprar ou ler</label>
             <input {...field('external_url')} type="url" placeholder="https://" />
             {errorOf('external_url')}
           </div>
+        </section>
+
+        <section className="panel a-up" style={{ '--d': '0.4s' }}>
+          <h2>Capa <small>opcional</small></h2>
+          <div className="field">
+            <div className="upload">
+              <label htmlFor="file">{file ? 'Trocar imagem' : 'Escolher imagem da capa'}</label>
+              <p className="hint" id="file-hint">{file ? file.name : 'JPG, PNG ou WebP de até 3 MB. Sem imagem, a capa usa a cor da categoria.'}</p>
+              <input id="file" type="file" accept={IMAGE_TYPES.join(',')} onChange={chooseFile}
+                aria-describedby={`file-hint${errors.file ? ' file-error' : ''}`} aria-invalid={Boolean(errors.file)} />
+            </div>
+            {errorOf('file')}
+          </div>
+          {!file && !embeddedCover && (
+            <div className="field">
+              <label htmlFor="cover_url">Ou endereço da imagem</label>
+              <input {...field('cover_url')} type="url" placeholder="https://" />
+              {errorOf('cover_url')}
+            </div>
+          )}
+          {(file || values.cover_url) && (
+            <button type="button" className="text-button" onClick={removeCover}>Remover capa</button>
+          )}
+        </section>
+
+        <div className="submit a-up" style={{ '--d': '0.5s' }}>
           {errors.form && <p className="form-error" role="alert">{errors.form}</p>}
           <div className="row">
             <button className="button" disabled={busy}>
               {busy ? 'Salvando…' : book ? 'Salvar alterações' : 'Adicionar ao acervo'}
+              <Arrow />
             </button>
             {!onSaved && <Link className="text-button" to={book ? `/livro/${book.id}` : '/'}>Cancelar</Link>}
           </div>
-        </form>
-      </div>
-      <aside className="form-preview">
-        <h2>Como vai aparecer</h2>
-        <Cover book={preview} category={categories.find((c) => c.id === values.category_id)} />
-        <p className="hint">Sem imagem, a capa usa a cor da categoria.</p>
-      </aside>
+        </div>
+      </form>
     </div>
   )
 }

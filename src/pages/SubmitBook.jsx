@@ -1,6 +1,7 @@
 import { useState } from 'react'
+import Arrow from '../components/Arrow'
+import BookStage from '../components/BookStage'
 import CatalogStatus from '../components/CatalogStatus'
-import Cover from '../components/Cover'
 import { isDemo } from '../lib/api'
 import { useAppData } from '../lib/AppData'
 import { missingConfig } from '../lib/supabase'
@@ -12,9 +13,6 @@ export default function SubmitBook() {
   return (
     <>
       {isDemo && import.meta.env.DEV && <p className="demo-bar">Modo demonstração: os cadastros ficam só neste navegador.</p>}
-      <header className="site-header">
-        <div className="wrap site-header-row"><span className="wordmark">Leitura em Cristo</span></div>
-      </header>
       <main><SubmitForm /></main>
     </>
   )
@@ -37,21 +35,27 @@ function SubmitForm() {
     <CatalogStatus>
       {saved
         ? <Submitted book={saved} onAgain={() => setSaved(null)} />
-        : <Form onSaved={(book) => { setSaved(book); window.scrollTo(0, 0) }} />}
+        : <Form heading="Qual livro você indica?"
+            intro="Ajude alguém da igreja a encontrar a próxima leitura. Só título, autor e categoria são obrigatórios."
+            onSaved={(book) => { setSaved(book); window.scrollTo(0, 0) }} />}
     </CatalogStatus>
   )
 }
 
 function Submitted({ book, onAgain }) {
   const { categoryOf } = useAppData()
+  const category = categoryOf(book)
   return (
-    <div className="wrap page narrow submitted">
-      <div role="status">
-        <h1>Livro cadastrado</h1>
-        <p className="form-intro">“{book.title}” já está guardado. Obrigado pela indicação!</p>
+    <div className="split">
+      <BookStage spin title="Livro cadastrado" text="Obrigado pela indicação! Ela já está guardada no acervo." book={book} category={category} />
+      <div className="panels panels-center">
+        <section className="panel a-up" style={{ '--d': '0.3s' }} role="status">
+          <h2>{book.title}</h2>
+          <p>{book.author}</p>
+          <p className="hint">{category?.name ?? book.custom_category}</p>
+          <button type="button" className="button" onClick={onAgain}>Indicar outro livro<Arrow /></button>
+        </section>
       </div>
-      <Cover book={book} category={categoryOf(book)} />
-      <button type="button" className="button" onClick={onAgain}>Cadastrar outro livro</button>
     </div>
   )
 }
