@@ -22,4 +22,5 @@ from (values
   ('A Fé na Era do Ceticismo', 'Timothy Keller', 'intermediario', 'Keller responde às dúvidas mais comuns que ouviu em Nova York, como o sofrimento e a exclusividade do cristianismo, e depois apresenta razões para crer.', 'apologetica'),
   ('Celebração da Disciplina', 'Richard J. Foster', 'intermediario', 'Um guia sobre práticas como meditação, oração, jejum, estudo e simplicidade, tratadas como caminho de liberdade e não como lista de obrigações.', 'devocional')
 ) as v (title, author, level, synopsis, slug)
-join public.categories c on c.slug = v.slug;
+join public.categories c on c.slug = v.slug
+on conflict do nothing;

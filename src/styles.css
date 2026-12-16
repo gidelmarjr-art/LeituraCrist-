@@ -80,10 +80,12 @@ a { color: inherit; text-underline-offset: 0.2em; }
 
 /* Filtros e grade */
 .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.filters button { min-height: 44px; padding: 0.5rem 1rem; border: 0; background: var(--step); transition: background-color 150ms; }
+.filters button { min-height: 44px; padding: 0.5rem 1rem; border: 0; border-radius: 999px; background: var(--step); transition: background-color 150ms; }
 .filters button:hover { background: #cfd9cb; }
 .filters button[aria-pressed='true'] { background: var(--green); color: #fff; }
 .section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.75rem; }
+
+.list-head { display: grid; grid-template-columns: 1fr minmax(0, 24rem); align-items: end; gap: 1.5rem 3rem; margin-bottom: 2rem; }
 .filters + .section-head { margin-top: 2.5rem; }
 .book-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 2.5rem 1.75rem; }
 .book-link { display: block; text-decoration: none; }
@@ -159,6 +161,9 @@ dialog > * + * { margin-top: 1rem; }
   padding: clamp(1.5rem, 3vw, 3rem); border-radius: 24px; background: var(--green); color: #fff; overflow: hidden;
 }
 .stage-text { display: grid; gap: 1.1rem; justify-items: start; }
+.stage-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; width: 100%; }
+.stage-top a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.stage :focus-visible { outline-color: #d0a044; }
 .seal { padding: 0.35rem 0.9rem; border: 1px solid rgb(255 255 255 / 0.28); border-radius: 999px; font: 560 0.9375rem/1.4 var(--serif); }
 .stage h1 { font-size: clamp(2.25rem, 1rem + 3.2vw, 3.75rem); line-height: 1.06; letter-spacing: -0.03em; }
 .stage-lead { max-width: 30rem; color: #d5e0d8; font-size: 1.125rem; }
@@ -223,7 +228,7 @@ dialog > * + * { margin-top: 1rem; }
 }
 
 @media (max-width: 760px) {
-  .hero-text, .book { grid-template-columns: minmax(0, 1fr); }
+  .hero-text, .book, .list-head { grid-template-columns: minmax(0, 1fr); }
   .shelf { height: 290px; padding-top: 16px; border-bottom-width: 10px; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); }
   .spine { flex: none; width: 50px; height: calc(var(--h) * 0.8); }
   .spine-title { font-size: 0.9375rem; }

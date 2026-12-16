@@ -17,6 +17,8 @@ const AUTH_MESSAGES = {
 }
 
 function unwrap({ data, error }) {
+  // Violação do índice único: alguém cadastrou o mesmo livro antes.
+  if (error?.code === '23505') throw new Error('Este livro já está cadastrado.')
   if (error) {
     console.error(error)
     throw new Error('Não foi possível falar com o acervo. Verifique a conexão e tente de novo.')

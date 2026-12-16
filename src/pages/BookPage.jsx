@@ -5,6 +5,7 @@ import Cover from '../components/Cover'
 import DeleteBook from '../components/DeleteBook'
 import { useAppData } from '../lib/AppData'
 import { isHttpUrl, LEVELS } from '../lib/books'
+import { catalogPath } from '../lib/site'
 import { usePageTitle } from '../lib/usePageTitle'
 import NotFound from './NotFound'
 
@@ -33,7 +34,7 @@ function Book({ book }) {
           <p className="book-byline">{book.author}</p>
           <dl>
             {category && (
-              <div><dt>Categoria</dt><dd><Link to={`/?categoria=${category.slug}`}>{category.name}</Link></dd></div>
+              <div><dt>Categoria</dt><dd><Link to={`${catalogPath}?categoria=${category.slug}`}>{category.name}</Link></dd></div>
             )}
             {!category && book.custom_category && <div><dt>Categoria</dt><dd>{book.custom_category}</dd></div>}
             {book.level && <div><dt>Nível de leitura</dt><dd>{LEVELS[book.level]}</dd></div>}

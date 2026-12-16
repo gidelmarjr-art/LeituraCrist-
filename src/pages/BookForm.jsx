@@ -4,7 +4,7 @@ import Arrow from '../components/Arrow'
 import BookStage from '../components/BookStage'
 import CatalogStatus from '../components/CatalogStatus'
 import { useAppData } from '../lib/AppData'
-import { clothStyle, isHttpUrl, normalize } from '../lib/books'
+import { bookKey, clothStyle, isHttpUrl, normalize } from '../lib/books'
 import { usePageTitle } from '../lib/usePageTitle'
 import NotFound from './NotFound'
 
@@ -95,8 +95,13 @@ export function Form({ book, onSaved, heading, intro }) {
     setValues({ ...values, cover_url: '' })
   }
 
+  const others = books.filter((b) => b.id !== book?.id)
+  const sameBook = values.title.trim() && values.author.trim() && others.find((b) => bookKey(b) === bookKey(values))
+  const sameTitle = values.title.trim() && others.find((b) => normalize(b.title) === normalize(values.title))
+
   async function submit(event) {
     event.preventDefault()
+    if (sameBook) return document.getElementById('title').focus()
     const found = validate(values, Boolean(file))
     setErrors(found)
     const [first] = Object.keys(found)
@@ -133,8 +138,6 @@ export function Form({ book, onSaved, heading, intro }) {
   const errorOf = (name) =>
     errors[name] && <p className="field-error" id={`${name}-error`}>{errors[name]}</p>
 
-  const sameTitle = values.title.trim() &&
-    books.find((b) => b.id !== book?.id && normalize(b.title) === normalize(values.title))
   const customCategories = [...new Set(books.map((b) => b.custom_category).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'))
   const embeddedCover = values.cover_url.startsWith('data:')
   const preview = { ...values, cover_url: fileUrl || values.cover_url }
@@ -155,7 +158,12 @@ export function Form({ book, onSaved, heading, intro }) {
             <input {...field('title')} maxLength={200} autoComplete="off" required />
             {errorOf('title')}
             <div role="status">
-              {sameTitle && <p className="hint">Já temos “{sameTitle.title}”, de {sameTitle.author}. Se for o mesmo livro, não precisa cadastrar de novo.</p>}
+              {sameBook && (
+                <p className="field-error">
+                  Este livro já está cadastrado. <Link to={`/livro/${sameBook.id}`} target="_blank">Ver o livro</Link>
+                </p>
+              )}
+              {!sameBook && sameTitle && <p className="hint">Já temos “{sameTitle.title}”, de {sameTitle.author}. Se for o mesmo livro, não precisa cadastrar de novo.</p>}
             </div>
           </div>
           <div className="field">

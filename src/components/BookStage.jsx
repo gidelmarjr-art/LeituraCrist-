@@ -1,4 +1,6 @@
 import { useRef } from 'react'
+import { Link } from 'react-router-dom'
+import { fullSite } from '../lib/site'
 import Cover from './Cover'
 
 // Painel verde com o molde selo, título, texto e o livro em 3D.
@@ -20,7 +22,10 @@ export default function BookStage({ title, text, book, category, spin = false })
   return (
     <section className="stage" ref={stage} onMouseMove={tilt} onMouseLeave={rest}>
       <div className="stage-text">
-        <p className="seal a-up">Leitura em Cristo</p>
+        <div className="stage-top a-up">
+          <p className="seal">Leitura em Cristo</p>
+          {!fullSite && <Link to="/livros">Ver livros cadastrados</Link>}
+        </div>
         <TextReveal text={title} />
         <p className="stage-lead a-up" style={{ '--d': '0.45s' }}>{text}</p>
       </div>

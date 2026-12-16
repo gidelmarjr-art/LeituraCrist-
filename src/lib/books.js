@@ -19,6 +19,11 @@ export const LEVELS = { iniciante: 'Iniciante', intermediario: 'Intermediário' 
 export const normalize = (text) =>
   text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().trim()
 
+// Mesmo livro = mesmo título e autor, sem contar acentos, maiúsculas, espaços e
+// pontuação. O banco aplica a mesma regra (função book_key).
+export const bookKey = ({ title, author }) =>
+  [title, author].map((text) => normalize(text).replace(/[^a-z0-9]/g, '')).join('|')
+
 // Cada palavra da busca precisa aparecer no título ou no autor, sem diferenciar acentos.
 export function filterBooks(books, { query, categoryId }) {
   const words = normalize(query).split(/\s+/).filter(Boolean)
