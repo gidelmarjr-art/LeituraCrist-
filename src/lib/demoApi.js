@@ -41,10 +41,6 @@ export const demoApi = {
     setUser({ id: `demo:${normalized}`, email: normalized })
   },
 
-  async signInWithKey() {
-    await demoApi.signIn('formulario@demonstracao')
-  },
-
   async signUp(email) {
     await demoApi.signIn(email)
     return false
@@ -67,7 +63,7 @@ export const demoApi = {
     const now = new Date().toISOString()
     const saved = book
       ? { ...book, ...row, updated_at: now }
-      : { ...row, id: crypto.randomUUID(), created_by: user.id, created_at: now, updated_at: now }
+      : { ...row, id: crypto.randomUUID(), created_by: user?.id ?? null, created_at: now, updated_at: now }
     writeBooks(book ? books.map((b) => (b.id === book.id ? saved : b)) : [saved, ...books])
     return saved
   },

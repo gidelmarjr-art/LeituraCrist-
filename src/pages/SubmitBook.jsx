@@ -1,48 +1,38 @@
-import { useEffect, useState } from 'react'
-import { useLocation } from 'react-router-dom'
+import { useState } from 'react'
 import CatalogStatus from '../components/CatalogStatus'
 import Cover from '../components/Cover'
-import { api, isDemo } from '../lib/api'
+import { isDemo } from '../lib/api'
 import { useAppData } from '../lib/AppData'
+import { missingConfig } from '../lib/supabase'
 import { usePageTitle } from '../lib/usePageTitle'
 import { Form } from './BookForm'
 
-// Página única da fase atual: abre com o link privado (/#chave=...) e só cadastra.
+// Página única da fase atual: quem abre o link cadastra, sem login.
 export default function SubmitBook() {
   return (
     <>
-      {isDemo && <p className="demo-bar">Modo demonstração: os cadastros ficam só neste navegador.</p>}
+      {isDemo && import.meta.env.DEV && <p className="demo-bar">Modo demonstração: os cadastros ficam só neste navegador.</p>}
       <header className="site-header">
         <div className="wrap site-header-row"><span className="wordmark">Leitura em Cristo</span></div>
       </header>
-      <main><PrivateForm /></main>
+      <main><SubmitForm /></main>
     </>
   )
 }
 
-function PrivateForm() {
-  const { user } = useAppData()
-  const { hash } = useLocation()
-  const key = new URLSearchParams(hash.slice(1)).get('chave')
-  const [error, setError] = useState('')
+function SubmitForm() {
   const [saved, setSaved] = useState(null)
   usePageTitle('Cadastrar livro')
 
-  useEffect(() => {
-    if (user !== null || (!key && !isDemo)) return
-    setError('')
-    api.signInWithKey(key).catch((e) => setError(e.message))
-  }, [user, key])
-
-  if (user === null && (error || (!key && !isDemo))) {
+  // No site publicado, sem Supabase nada seria guardado: melhor não abrir.
+  if (isDemo && import.meta.env.PROD) {
     return (
       <div className="wrap page narrow" role="alert">
-        <h1>Não foi possível abrir</h1>
-        <p>{error || 'Este formulário é privado. Abra pelo link completo que você recebeu.'}</p>
+        <h1>Formulário indisponível</h1>
+        <p>O site ainda não está ligado ao banco de dados. Falta configurar: {missingConfig.join(' e ')}.</p>
       </div>
     )
   }
-  if (!user) return <p className="wrap page" role="status">Abrindo o formulário…</p>
   return (
     <CatalogStatus>
       {saved

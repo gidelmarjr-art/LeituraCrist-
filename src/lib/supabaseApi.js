@@ -45,8 +45,9 @@ async function listBooks() {
   }
 }
 
-async function uploadCover(file, userId) {
-  const path = `${userId}/${crypto.randomUUID()}.${EXTENSIONS[file.type]}`
+// Sem login, a capa vai para a pasta "formulario".
+async function uploadCover(file, user) {
+  const path = `${user?.id ?? 'formulario'}/${crypto.randomUUID()}.${EXTENSIONS[file.type]}`
   const { error } = await supabase.storage.from(BUCKET).upload(path, file, { contentType: file.type })
   if (error) {
     console.error(error)
@@ -74,19 +75,6 @@ export const supabaseApi = {
     unwrapAuth(await supabase.auth.signInWithPassword({ email, password }))
   },
 
-  // A chave do link privado é a senha da conta única usada pelo formulário.
-  async signInWithKey(key) {
-    const { error } = await supabase.auth.signInWithPassword({
-      email: import.meta.env.VITE_FORM_EMAIL ?? '',
-      password: key,
-    })
-    if (error?.code === 'invalid_credentials') throw new Error('Este link não vale mais. Peça um novo a quem enviou.')
-    if (error) {
-      console.error(error)
-      throw new Error('Não foi possível abrir o formulário. Verifique a conexão e tente de novo.')
-    }
-  },
-
   // Devolve true quando a conta ainda precisa ser confirmada por e-mail.
   async signUp(email, password) {
     const data = unwrapAuth(
@@ -108,7 +96,7 @@ export const supabaseApi = {
   },
 
   async saveBook(values, { book, coverFile, user }) {
-    const uploaded = coverFile ? await uploadCover(coverFile, user.id) : null
+    const uploaded = coverFile ? await uploadCover(coverFile, user) : null
     const row = uploaded ? { ...values, cover_url: uploaded } : values
     let saved
     try {
