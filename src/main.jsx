@@ -1,7 +1,7 @@
 import '@fontsource-variable/literata'
 import '@fontsource-variable/public-sans'
 import './styles.css'
-import { StrictMode } from 'react'
+import { lazy, StrictMode, Suspense } from 'react'
 import { createRoot } from 'react-dom/client'
 import { createBrowserRouter, Navigate, Outlet, RouterProvider, ScrollRestoration } from 'react-router-dom'
 import Layout from './components/Layout'
@@ -18,12 +18,16 @@ import NotFound from './pages/NotFound'
 import RegisteredBooks from './pages/RegisteredBooks'
 import SubmitBook from './pages/SubmitBook'
 
+// Página de apresentação, por enquanto só para quem digita /landing.
+const Landing = lazy(() => import('./pages/landing/Landing'))
+
 // Fase atual: formulário aberto e lista de livros cadastrados (ver lib/site.js).
 const formRoutes = [
   {
     element: <><Outlet /><ScrollRestoration /></>,
     children: [
       { path: '/', element: <SubmitBook /> },
+      { path: '/landing', element: <Suspense fallback={null}><Landing /></Suspense> },
       {
         element: <SimpleLayout />,
         children: [
