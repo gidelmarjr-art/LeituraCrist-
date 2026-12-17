@@ -1,10 +1,9 @@
 import { useSyncExternalStore } from 'react'
 
-// Tema claro ou escuro. O index.html aplica a escolha antes da página aparecer;
-// sem escolha salva, vale a configuração do aparelho.
+// Tema claro ou escuro. O site abre sempre claro; o escuro vale só para quem
+// escolher pelo botão. O index.html aplica a escolha antes da página aparecer.
 const KEY = 'tema'
 const root = document.documentElement
-const system = matchMedia('(prefers-color-scheme: dark)')
 const listeners = new Set()
 
 export const currentTheme = () => (root.dataset.theme === 'dark' ? 'dark' : 'light')
@@ -14,17 +13,6 @@ function apply(theme) {
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0d1411' : '#fcfdfb')
   listeners.forEach((listener) => listener())
 }
-
-function saved() {
-  try {
-    return localStorage.getItem(KEY)
-  } catch {
-    return null
-  }
-}
-
-// Acompanha o aparelho enquanto a pessoa não escolher pelo botão.
-system.addEventListener('change', () => !saved() && apply(system.matches ? 'dark' : 'light'))
 
 // Troca o tema. Com `from` (o botão), a nova cor se abre em círculo a partir dele.
 export function toggleTheme(from) {

@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import Arrow from '../../components/Arrow'
+import ThemeToggle from '../../components/ThemeToggle'
 import { libraryPath } from '../../lib/site'
 import { useActive } from './NavSpy'
 
@@ -30,6 +31,7 @@ export default function MobileMenu({ links = [] }) {
       <dialog className="menu" ref={dialog} aria-label="Menu" onClick={(event) => event.target.closest('a') && dialog.current.close()}>
         <div className="menu-head">
           <span className="menu-title">Leitura em Cristo</span>
+          <ThemeToggle className="theme-toggle-light" />
           <button type="button" className="menu-close" onClick={() => dialog.current.close()}>
             Fechar<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
           </button>

@@ -5,10 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#fcfdfb" />
     <script>
-      // Tema antes da primeira pintura: a escolha salva ou, sem ela, a do aparelho.
+      // Tema antes da primeira pintura: claro, a menos que a pessoa tenha escolhido o escuro.
       try {
-        var tema = localStorage.getItem('tema')
-        var escuro = tema ? tema === 'escuro' : matchMedia('(prefers-color-scheme: dark)').matches
+        var escuro = localStorage.getItem('tema') === 'escuro'
         document.documentElement.dataset.theme = escuro ? 'dark' : 'light'
         if (escuro) document.querySelector('meta[name="theme-color"]').content = '#0d1411'
       } catch (e) {}
