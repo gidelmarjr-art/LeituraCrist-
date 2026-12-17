@@ -59,7 +59,7 @@ export default function Landing() {
             Leitura em Cristo
           </Link>
           <nav aria-label="Principal">
-            {ready && <a href="#estante">Estante</a>}
+            {ready && <a href="#favoritos">Favoritos</a>}
             {ready && <a href="#como-funciona">Como funciona</a>}
             {ready && <a href="#temas">Temas</a>}
             <a href="#perguntas">Perguntas</a>
