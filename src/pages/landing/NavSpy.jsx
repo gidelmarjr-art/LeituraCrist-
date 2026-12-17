@@ -1,11 +1,9 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 
-// Menu do topo: a marcação desliza até a seção que está na tela. Itens que são
-// páginas (sem #) ficam marcados quando são a página aberta.
-export default function NavSpy({ links }) {
-  const nav = useRef(null)
-  const mark = useRef(null)
+// Item do menu que corresponde ao que está na tela: a seção em vista ou, entre
+// os itens que são páginas (sem #), a página aberta.
+export function useActive(links) {
   const { pathname } = useLocation()
   const [active, setActive] = useState(null)
   const key = links.map(([href]) => href).join()
@@ -32,6 +30,16 @@ export default function NavSpy({ links }) {
       window.removeEventListener('resize', onScroll)
     }
   }, [key, pathname])
+
+  return active
+}
+
+// Menu do topo: a marcação desliza até o item ativo.
+export default function NavSpy({ links }) {
+  const nav = useRef(null)
+  const mark = useRef(null)
+  const active = useActive(links)
+  const key = links.map(([href]) => href).join()
 
   useLayoutEffect(() => {
     const place = () => {

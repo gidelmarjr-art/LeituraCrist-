@@ -3,6 +3,7 @@ import './landing.css'
 import { Link } from 'react-router-dom'
 import Arrow from '../../components/Arrow'
 import Footer from './Footer'
+import MobileMenu from './MobileMenu'
 import { isStill } from './motion'
 
 // Links internos deslizam até a seção e levam o foco junto.
@@ -29,7 +30,10 @@ export default function Shell({ middle, links, children }) {
             Leitura em Cristo
           </Link>
           {middle}
-          <Link className="cta cta-quiet" to="/">Indicar um livro<Arrow /></Link>
+          <div className="top-end">
+            <Link className="cta cta-quiet" to="/">Indicar um livro<Arrow /></Link>
+            <MobileMenu links={links} />
+          </div>
         </div>
       </header>
       <main id="conteudo" tabIndex={-1}>{children}</main>
