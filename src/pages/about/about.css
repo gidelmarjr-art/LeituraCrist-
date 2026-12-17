@@ -20,7 +20,7 @@
 .about-facts dd { color: #d5dfd9; font-size: 1.125rem; line-height: 1.55; }
 
 /* A ideia e quem fez */
-.about-story { padding-block: clamp(4rem, 9vw, 8rem); background: #dfe9dd; }
+.about-story { padding-block: clamp(4rem, 9vw, 8rem); background: var(--story); }
 .about-story .wrap { display: grid; gap: clamp(4.5rem, 10vw, 9rem); }
 .about-part { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; gap: 1.5rem clamp(2rem, 5vw, 5rem); }
 .about-text { display: grid; justify-items: start; gap: 1.25rem; }
@@ -40,7 +40,7 @@
 .fan-card { position: absolute; left: calc(50% - var(--w) / 2); top: calc(var(--w) * 0.42); width: var(--w); transform: translateY(115%); transform-origin: 50% 300%; will-change: transform; }
 .fan-card > * { transition: transform 0.5s var(--out); }
 .fan-card .face { box-shadow: 0 16px 34px rgb(15 26 21 / 0.22); }
-.fan-yours { display: flex; flex-direction: column; justify-content: space-between; aspect-ratio: 2 / 3; padding: 11%; border-radius: 3px 8px 8px 3px; background: linear-gradient(90deg, rgb(0 0 0 / 0.1), rgb(255 255 255 / 0.35) 3%, rgb(0 0 0 / 0.08) 6%, transparent 9%), #d8f26b; box-shadow: 0 20px 44px rgb(15 26 21 / 0.28); color: var(--ink); font-size: calc(var(--w) * 0.17); font-weight: 650; letter-spacing: -0.05em; line-height: 0.98; text-align: left; text-decoration: none; }
+.fan-yours { display: flex; flex-direction: column; justify-content: space-between; aspect-ratio: 2 / 3; padding: 11%; border-radius: 3px 8px 8px 3px; background: linear-gradient(90deg, rgb(0 0 0 / 0.1), rgb(255 255 255 / 0.35) 3%, rgb(0 0 0 / 0.08) 6%, transparent 9%), #d8f26b; box-shadow: 0 20px 44px rgb(15 26 21 / 0.28); color: #0f1a15; font-size: calc(var(--w) * 0.17); font-weight: 650; letter-spacing: -0.05em; line-height: 0.98; text-align: left; text-decoration: none; }
 .fan-yours svg { align-self: flex-end; width: 34%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; transition: transform 0.6s var(--out); }
 .fan-yours:active { transform: scale(0.98); }
 @media (hover: hover) {

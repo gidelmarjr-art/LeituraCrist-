@@ -2,6 +2,7 @@ import '@fontsource-variable/schibsted-grotesk'
 import './landing.css'
 import { Link } from 'react-router-dom'
 import Arrow from '../../components/Arrow'
+import ThemeToggle from '../../components/ThemeToggle'
 import Footer from './Footer'
 import MobileMenu from './MobileMenu'
 import { isStill } from './motion'
@@ -32,6 +33,7 @@ export default function Shell({ middle, links, children }) {
           {middle}
           <div className="top-end">
             <Link className="cta cta-quiet" to="/">Indicar um livro<Arrow /></Link>
+            <ThemeToggle />
             <MobileMenu links={links} />
           </div>
         </div>

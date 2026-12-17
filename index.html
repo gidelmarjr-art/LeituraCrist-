@@ -3,7 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#17352b" />
+    <meta name="theme-color" content="#fcfdfb" />
+    <script>
+      // Tema antes da primeira pintura: a escolha salva ou, sem ela, a do aparelho.
+      try {
+        var tema = localStorage.getItem('tema')
+        var escuro = tema ? tema === 'escuro' : matchMedia('(prefers-color-scheme: dark)').matches
+        document.documentElement.dataset.theme = escuro ? 'dark' : 'light'
+        if (escuro) document.querySelector('meta[name="theme-color"]').content = '#0d1411'
+      } catch (e) {}
+    </script>
     <meta name="description" content="Catálogo de livros cristãos indicados por pessoas da igreja, organizado por tema." />
     <!-- Fora dos buscadores enquanto o link for privado. Remover ao abrir o acervo. -->
     <meta name="robots" content="noindex" />

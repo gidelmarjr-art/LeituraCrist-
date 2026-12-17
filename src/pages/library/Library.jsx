@@ -6,13 +6,14 @@ import { usePageTitle } from '../../lib/usePageTitle'
 import { useCollection } from '../landing/collection'
 import Shell from '../landing/Shell'
 import BookTile from './BookTile'
+import Picker from './Picker'
 import SearchBox from './SearchBox'
 
 const byText = (key) => (a, b) => normalize(a[key]).localeCompare(normalize(b[key]), 'pt-BR')
 const ORDERS = {
-  '': ['Mais recentes', null],
-  titulo: ['Título, de A a Z', byText('title')],
-  autor: ['Autor, de A a Z', byText('author')],
+  '': ['Mais recentes', null, 'Novos primeiro'],
+  titulo: ['Título', byText('title'), 'A–Z'],
+  autor: ['Autor', byText('author'), 'A–Z'],
 }
 
 export default function Library() {
@@ -70,12 +71,10 @@ export default function Library() {
                 <b>{results.length === 1 ? '1 livro' : `${results.length} livros`}</b>
                 {theme && ` em ${theme.name}`}{query.trim() && ` para “${query.trim()}”`}
               </p>
-              <label>
-                Classificar por
-                <select value={order} onChange={(event) => set('ordem', event.target.value)}>
-                  {Object.entries(ORDERS).map(([key, [label]]) => <option key={key} value={key}>{label}</option>)}
-                </select>
-              </label>
+              <Picker
+                label="Classificar por" value={order} onChange={(key) => set('ordem', key)}
+                options={Object.entries(ORDERS).map(([key, [text, , hint]]) => [key, text, hint])}
+              />
             </div>
           )}
 

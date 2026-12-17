@@ -1,6 +1,7 @@
 import { Link, NavLink, Outlet, ScrollRestoration } from 'react-router-dom'
 import { api, isDemo } from '../lib/api'
 import { useAppData } from '../lib/AppData'
+import ThemeToggle from './ThemeToggle'
 
 export default function Layout() {
   const { user } = useAppData()
@@ -19,6 +20,7 @@ export default function Layout() {
             {user && <NavLink to="/novo">Novo livro</NavLink>}
             {user && <button type="button" onClick={() => api.signOut().catch((e) => alert(e.message))}>Sair</button>}
             {user === null && <NavLink to="/entrar">Entrar</NavLink>}
+            <ThemeToggle className="theme-toggle-light" />
           </nav>
         </div>
       </header>

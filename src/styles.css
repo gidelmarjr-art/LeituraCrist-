@@ -14,7 +14,26 @@
   --ease-out: cubic-bezier(0, 0, 0.58, 1);
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --gutter: clamp(1rem, 4vw, 2.5rem);
+  color-scheme: light;
 }
+:root[data-theme='dark'] {
+  --ground: #0d1411; --surface: #151e19; --step: #1f2a24; --ink: #e4ebe6; --muted: #a3b2a9;
+  --line: #5d6d64; --border: #2c3a32; --danger: #f08a7e; --green: #133026; --green-2: #1c4436;
+  color-scheme: dark;
+}
+
+/* Botão de sol e lua (todas as páginas) */
+.theme-toggle { position: relative; display: inline-grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; box-shadow: inset 0 0 0 1px var(--edge, var(--border)); color: inherit; transition: box-shadow 0.25s, transform 0.25s; }
+.theme-toggle:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
+.theme-toggle:active { transform: scale(0.94); }
+.theme-toggle-light { box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.35); color: #fff; }
+.theme-toggle svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.theme-sun, .theme-moon { transform-origin: 12px 12px; transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s; }
+.theme-moon { opacity: 0; transform: rotate(-70deg) scale(0.5); }
+.theme-toggle[aria-pressed='true'] .theme-sun { opacity: 0; transform: rotate(90deg) scale(0.5); }
+.theme-toggle[aria-pressed='true'] .theme-moon { opacity: 1; transform: none; }
+/* Troca de tema: a página nova se abre em círculo sobre a antiga */
+.theme-swap::view-transition-old(root), .theme-swap::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -44,7 +63,7 @@ a { color: inherit; text-underline-offset: 0.2em; }
 .site-header { background: var(--green); color: #fff; }
 .site-header-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 2rem; padding-block: 0.75rem; }
 .wordmark { padding-block: 0.5rem; font: 600 1.25rem/1.2 var(--serif); text-decoration: none; }
-.site-header nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+.site-header nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.5rem; }
 .site-header nav a, .site-header nav button {
   display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none;
   color: #d5e0d8; text-decoration: none; transition: color 150ms;
@@ -61,7 +80,7 @@ a { color: inherit; text-underline-offset: 0.2em; }
 .hero h1 { font-size: clamp(2.5rem, 1.2rem + 5vw, 5rem); line-height: 1; letter-spacing: -0.035em; }
 .hero p { max-width: 34rem; font-size: 1.125rem; }
 .hero label { display: block; margin: 1.25rem 0 0.4rem; font-weight: 600; }
-.hero input { width: 100%; height: 3.25rem; padding-inline: 1rem; border: 0; border-radius: 0; background: #fff; color: var(--ink); font-size: 1.125rem; }
+.hero input { width: 100%; height: 3.25rem; padding-inline: 1rem; border: 0; border-radius: 0; background: var(--surface); color: var(--ink); font-size: 1.125rem; }
 .shelf {
   display: flex; align-items: flex-end; gap: 3px; height: 372px; margin-top: 1.5rem; padding-top: 28px;
   overflow: auto hidden; scrollbar-width: none; border-bottom: 14px solid #6b4c3d;
@@ -81,7 +100,7 @@ a { color: inherit; text-underline-offset: 0.2em; }
 /* Filtros e grade */
 .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .filters button { min-height: 44px; padding: 0.5rem 1rem; border: 0; border-radius: 999px; background: var(--step); transition: background-color 150ms; }
-.filters button:hover { background: #cfd9cb; }
+.filters button:hover { background: var(--border); }
 .filters button[aria-pressed='true'] { background: var(--green); color: #fff; }
 .section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.75rem; }
 
@@ -162,6 +181,7 @@ dialog > * + * { margin-top: 1rem; }
 }
 .stage-text { display: grid; gap: 1.1rem; justify-items: start; }
 .stage-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; width: 100%; }
+.stage-tools { display: flex; align-items: center; gap: 0.75rem; }
 .stage-top a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
 .stage :focus-visible { outline-color: #d0a044; }
 .seal { padding: 0.35rem 0.9rem; border: 1px solid rgb(255 255 255 / 0.28); border-radius: 999px; font: 560 0.9375rem/1.4 var(--serif); }
