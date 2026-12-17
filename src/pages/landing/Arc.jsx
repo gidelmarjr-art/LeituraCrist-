@@ -17,7 +17,7 @@ const wrap = (n, size) => ((n % size) + size) % size
 
 function pickFavorites(books) {
   const chosen = favoritesOf(books)
-  return (chosen.length ? chosen : books).slice(0, MAX)
+  return [...chosen, ...books.filter((book) => !chosen.includes(book))].slice(0, MAX)
 }
 
 // Favoritos em arco: arrastar, setas ou clique passam os livros, e o do centro
