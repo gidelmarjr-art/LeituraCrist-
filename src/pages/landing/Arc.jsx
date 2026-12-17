@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Arrow from '../../components/Arrow'
-import { houseFavorites } from '../../lib/site'
+import { libraryPath } from '../../lib/site'
+import { favoritesOf } from './collection'
 import Face, { useSpine } from './Face'
 import { clamp, isStill, smooth, useFrame } from './motion'
 import { RevealTitle } from './Reveal'
@@ -13,10 +14,9 @@ const EYE = 1500 // a mesma distância do perspective no CSS
 const coverWidth = (box) => Math.min(box.width * 0.4, box.height * 0.5)
 
 const wrap = (n, size) => ((n % size) + size) % size
-const plain = (text) => text.trim().toLowerCase()
 
 function pickFavorites(books) {
-  const chosen = houseFavorites.map((title) => books.find((book) => plain(book.title) === plain(title))).filter(Boolean)
+  const chosen = favoritesOf(books)
   return chosen.length ? chosen : books.slice(0, MAX)
 }
 
@@ -231,7 +231,7 @@ function OpenedSheet({ book, from, onClose, trigger }) {
           <p className="line"><span style={{ '--d': '660ms' }}>de {book.author}</span></p>
           {book.synopsis && <p className="sheet-synopsis" style={{ '--d': '760ms' }}>{book.synopsis}</p>}
           <div className="actions sheet-actions" style={{ '--d': '860ms' }}>
-            <Link className="cta" to={`/livro/${book.id}`}>Ver a página do livro<Arrow /></Link>
+            <Link className="cta" to={`${libraryPath}/${book.id}`}>Ver a página do livro<Arrow /></Link>
             <button type="button" className="cta cta-quiet" ref={button} onClick={leave}>Fechar</button>
           </div>
         </div>

@@ -1,84 +1,52 @@
-import '@fontsource-variable/schibsted-grotesk'
-import './landing.css'
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
-import Arrow from '../../components/Arrow'
-import { useAppData } from '../../lib/AppData'
+import { libraryPath } from '../../lib/site'
 import { usePageTitle } from '../../lib/usePageTitle'
 import Arc from './Arc'
-import Footer from './Footer'
+import { useCollection } from './collection'
 import Journey from './Journey'
-import { isStill } from './motion'
 import Orbit from './Orbit'
 import { Closing, Questions, Themes } from './Sections'
+import Shell from './Shell'
 
-// Links internos deslizam até a seção e levam o foco junto.
-function glide(event) {
-  const link = event.target.closest('a[href^="#"]')
-  const target = link && document.getElementById(link.hash.slice(1))
-  if (!target) return
-  event.preventDefault()
-  target.tabIndex = -1
-  target.focus({ preventScroll: true })
-  target.scrollIntoView({ behavior: isStill() ? 'auto' : 'smooth' })
-}
-
-// Os livros com capa vêm primeiro, intercalados com os de capa desenhada.
-function prepare(books, categories) {
-  const byId = new Map(categories.map((category) => [category.id, category]))
-  let look = 0
-  const all = books.map((book) => {
-    const category = byId.get(book.category_id)
-    return { ...book, look: look++, theme: category?.slug ?? 'outros', themeName: category?.name ?? book.custom_category ?? 'Outros temas' }
-  })
-  const covers = all.filter((book) => book.cover_url)
-  const drawn = all.filter((book) => !book.cover_url)
+// Intercala os livros com capa enviada e os de capa desenhada, começando pelos primeiros.
+function interleave(books) {
+  const covers = books.filter((book) => book.cover_url)
+  const drawn = books.filter((book) => !book.cover_url)
   const mixed = []
   while (covers.length || drawn.length) mixed.push(...covers.splice(0, 1), ...drawn.splice(0, 1))
-
-  const themes = [...categories, { id: null, slug: 'outros', name: 'Outros temas' }]
-    .map((category) => ({ ...category, books: mixed.filter((book) => book.theme === category.slug) }))
-    .filter((theme) => theme.books.length)
-    .sort((a, b) => b.books.length - a.books.length)
-  return { mixed, themes }
+  return mixed
 }
 
 export default function Landing() {
   usePageTitle()
-  const { books, categories, status, error, reload } = useAppData()
-  const { mixed, themes } = useMemo(() => prepare(books, categories), [books, categories])
+  const { books, themes, status, error, reload } = useCollection()
+  const mixed = useMemo(() => interleave(books), [books])
   const ready = mixed.length > 0
+  const links = [
+    ...(ready ? [['#favoritos', 'Favoritos'], ['#como-funciona', 'Como funciona'], ['#temas', 'Temas']] : []),
+    ['#perguntas', 'Perguntas'],
+  ]
 
   return (
-    <div className="landing" id="inicio" onClick={glide}>
-      <a className="skip-link" href="#conteudo">Ir para o conteúdo</a>
-      <header className="top">
-        <div className="wrap">
-          <Link to="/landing" className="brand">
-            <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" /><path d="M16 10.5C13.5 8.8 10.500 8.400 7.500 8.800v13c3-.4 6 0 8.500 1.700 2.500-1.700 5.500-2.100 8.500-1.700v-13c-3-.4-6 0-8.500 1.700zm0 0v13" /></svg>
-            Leitura em Cristo
-          </Link>
-          <nav aria-label="Principal">
-            {ready && <a href="#favoritos">Favoritos</a>}
-            {ready && <a href="#como-funciona">Como funciona</a>}
-            {ready && <a href="#temas">Temas</a>}
-            <a href="#perguntas">Perguntas</a>
-          </nav>
-          <Link className="cta cta-quiet" to="/">Indicar um livro<Arrow /></Link>
-        </div>
-      </header>
-      <main id="conteudo" tabIndex={-1}>
-        <Orbit books={mixed} themes={themes} total={books.length} />
-        {status === 'error' && (
-          <div className="wrap load-error" role="alert"><p>{error}</p><button type="button" className="cta" onClick={reload}>Tentar de novo</button></div>
-        )}
-        {ready && <Arc books={mixed} />}
-        {ready && <Journey books={mixed} />}
-        {ready && <Themes themes={themes} />}
-        <Questions />
-        <Closing books={mixed} />
-      </main>
-      <Footer ready={ready} />
-    </div>
+    <Shell
+      links={links}
+      middle={
+        <nav aria-label="Principal">
+          <Link to={libraryPath}>Biblioteca</Link>
+          {links.map(([href, label]) => <a key={href} href={href}>{label}</a>)}
+        </nav>
+      }
+    >
+      <Orbit books={mixed} themes={themes} total={books.length} />
+      {status === 'error' && (
+        <div className="wrap load-error" role="alert"><p>{error}</p><button type="button" className="cta" onClick={reload}>Tentar de novo</button></div>
+      )}
+      {ready && <Arc books={mixed} />}
+      {ready && <Journey books={mixed} />}
+      {ready && <Themes themes={themes} />}
+      <Questions />
+      <Closing books={mixed} />
+    </Shell>
   )
 }

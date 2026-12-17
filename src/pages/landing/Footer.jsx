@@ -1,9 +1,9 @@
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { catalogPath } from '../../lib/site'
+import { libraryPath } from '../../lib/site'
 import { clamp, isStill, smooth, useFrame } from './motion'
 
-export default function Footer({ ready }) {
+export default function Footer({ links }) {
   return (
     <footer className="bottom">
       <div className="wrap bottom-grid">
@@ -12,15 +12,12 @@ export default function Footer({ ready }) {
           <p className="bottom-note">Livros cristãos indicados por pessoas da igreja.</p>
         </div>
         <nav aria-labelledby="rodape-pagina">
-          <h2 id="rodape-pagina">Nesta página</h2>
-          {ready && <a href="#favoritos">Favoritos</a>}
-          {ready && <a href="#como-funciona">Como funciona</a>}
-          {ready && <a href="#temas">Temas</a>}
-          <a href="#perguntas">Perguntas</a>
+          <h2 id="rodape-pagina">{links ? 'Nesta página' : 'Site'}</h2>
+          {links ? links.map(([href, label]) => <a key={href} href={href}>{label}</a>) : <Link to="/landing">Página inicial</Link>}
         </nav>
         <nav aria-labelledby="rodape-livros">
           <h2 id="rodape-livros">Livros</h2>
-          <Link to={catalogPath}>Livros cadastrados</Link>
+          <Link to={libraryPath}>Biblioteca</Link>
           <Link to="/">Indicar um livro</Link>
         </nav>
       </div>
@@ -81,7 +78,7 @@ function Wordmark() {
     }
     let lastWidth = 0
     const observer = new ResizeObserver(() => {
-      if (!alive || element.clientWidth === lastWidth) return
+      if (!alive || !element.clientWidth || element.clientWidth === lastWidth) return
       lastWidth = element.clientWidth
       build()
     })

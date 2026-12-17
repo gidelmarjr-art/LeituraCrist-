@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Arrow from '../../components/Arrow'
+import { libraryPath } from '../../lib/site'
 import Face, { useSpine } from './Face'
 import { clamp, isStill, useFrame } from './motion'
 
@@ -50,6 +51,7 @@ export default function Orbit({ books, themes, total }) {
 
   useEffect(() => {
     const measure = () => {
+      if (!stage.current) return
       const { width: w, height: h } = stage.current.getBoundingClientRect()
       const small = w < 760
       const book = small ? Math.min(w * 0.25, h * 0.13) : Math.min(w * 0.12, h * 0.19)
@@ -250,7 +252,7 @@ export default function Orbit({ books, themes, total }) {
             <h2>{current.title}</h2>
             <p>de {current.author}</p>
             {current.synopsis && <p className="opened-synopsis">{current.synopsis}</p>}
-            <div className="actions"><Link className="cta" to={`/livro/${current.id}`}>Ver a página do livro<Arrow /></Link></div>
+            <div className="actions"><Link className="cta" to={`${libraryPath}/${current.id}`}>Ver a página do livro<Arrow /></Link></div>
           </div>
           <div className="opened-nav">
             <button type="button" className="round" onClick={() => step(-1)} aria-label="Livro anterior"><Arrow /></button>

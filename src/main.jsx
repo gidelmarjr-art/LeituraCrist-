@@ -1,7 +1,7 @@
 import '@fontsource-variable/literata'
 import '@fontsource-variable/public-sans'
 import './styles.css'
-import { lazy, StrictMode, Suspense } from 'react'
+import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { createBrowserRouter, Navigate, Outlet, RouterProvider, ScrollRestoration } from 'react-router-dom'
 import Layout from './components/Layout'
@@ -18,8 +18,9 @@ import NotFound from './pages/NotFound'
 import RegisteredBooks from './pages/RegisteredBooks'
 import SubmitBook from './pages/SubmitBook'
 
-// Página de apresentação, por enquanto só para quem digita /landing.
-const Landing = lazy(() => import('./pages/landing/Landing'))
+// Apresentação e Biblioteca, por enquanto só para quem digita /landing ou /biblioteca.
+// O roteador baixa a página antes de trocar de tela, sem piscar em branco.
+const page = (load) => ({ lazy: async () => ({ Component: (await load()).default }), HydrateFallback: () => null })
 
 // Fase atual: formulário aberto e lista de livros cadastrados (ver lib/site.js).
 const formRoutes = [
@@ -27,7 +28,9 @@ const formRoutes = [
     element: <><Outlet /><ScrollRestoration /></>,
     children: [
       { path: '/', element: <SubmitBook /> },
-      { path: '/landing', element: <Suspense fallback={null}><Landing /></Suspense> },
+      { path: '/landing', ...page(() => import('./pages/landing/Landing')) },
+      { path: '/biblioteca', ...page(() => import('./pages/library/Library')) },
+      { path: '/biblioteca/:id', ...page(() => import('./pages/library/LibraryBook')) },
       {
         element: <SimpleLayout />,
         children: [

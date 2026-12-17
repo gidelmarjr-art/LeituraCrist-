@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Arrow from '../../components/Arrow'
-import { catalogPath } from '../../lib/site'
+import { libraryPath } from '../../lib/site'
 import Face from './Face'
 import { isStill, useFrame } from './motion'
 import Reveal, { RevealTitle } from './Reveal'
@@ -44,7 +44,7 @@ export function Themes({ themes }) {
           {themes.map((theme, i) => (
             <Reveal as="li" key={theme.slug} className="rise" delay={(i % 4) * 0.06}>
               <Link
-                to={theme.id ? `${catalogPath}?categoria=${theme.slug}` : catalogPath}
+                to={`${libraryPath}?categoria=${theme.slug}`}
                 className={active >= 0 && active !== i ? 'dim' : ''} onPointerEnter={() => enter(i)}
               >
                 <span>{theme.name}</span>
@@ -54,6 +54,7 @@ export function Themes({ themes }) {
             </Reveal>
           ))}
         </ul>
+        <Link className="cta cta-light theme-all" to={libraryPath}>Ver a biblioteca completa<Arrow /></Link>
       </div>
       <div className={`theme-fan ${active >= 0 ? 'on' : ''}`} ref={fan} aria-hidden="true">
         {themes[shown]?.books.slice(0, 3).map((book, i, all) => (
@@ -69,7 +70,7 @@ const QUESTIONS = [
     ['O que é o Leitura em Cristo?', 'Uma estante de livros cristãos montada por pessoas da igreja. Cada livro está aqui porque alguém o indicou, para ajudar quem está começando na fé ou procura a próxima leitura.'],
     ['Não sei por onde começar. O que eu faço?', 'Veja os Favoritos da casa ou escolha um dos temas desta página. Ao abrir um livro, você lê do que ele trata antes de decidir.'],
     ['Posso ler os livros por aqui?', 'Não. O site só indica o que ler e não guarda os livros. Alguns trazem um link para você saber mais.'],
-    ['Como encontro um livro específico?', 'Na página de livros cadastrados, busque pelo título ou pelo autor, com ou sem acento. Também dá para filtrar por tema.'],
+    ['Como encontro um livro específico?', 'Na Biblioteca, busque pelo título ou pelo autor, com ou sem acento. Também dá para filtrar por tema.'],
     ['Preciso pagar ou criar conta?', 'Não. Quem tem o link consulta os livros e indica um novo, sem conta, senha ou pagamento.'],
   ]],
   ['Para quem quer indicar', [

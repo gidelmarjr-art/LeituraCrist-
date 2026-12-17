@@ -15,7 +15,7 @@ export function useFrame(ref, draw) {
     let frame = 0
     let last = 0
     const tick = (now) => {
-      latest.current(Math.min(0.05, last ? (now - last) / 1000 : 0.016))
+      if (ref.current) latest.current(Math.min(0.05, last ? (now - last) / 1000 : 0.016))
       last = now
       frame = requestAnimationFrame(tick)
     }

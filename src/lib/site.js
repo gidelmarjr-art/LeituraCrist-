@@ -5,4 +5,5 @@ export const fullSite = import.meta.env.VITE_CATALOGO === 'true'
 // Use o título como está cadastrado. Lista vazia mostra todos os livros.
 export const houseFavorites = []
 
+export const libraryPath = '/biblioteca'
 export const catalogPath = fullSite ? '/' : '/livros'

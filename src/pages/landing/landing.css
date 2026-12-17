@@ -194,6 +194,8 @@
 .theme-list ul { margin: clamp(2rem, 5vw, 4rem) 0 0; padding: 0; list-style: none; }
 .theme-list a { display: flex; align-items: center; gap: 1.5rem; padding-block: 0.12em; font-size: clamp(2rem, 6.4vw, 6rem); font-weight: 600; line-height: 1.08; letter-spacing: -0.055em; text-decoration: none; transition: opacity 0.35s, transform 0.6s var(--out), color 0.3s; }
 .theme-list small { margin-left: auto; font-size: 1.0625rem; font-weight: 450; letter-spacing: 0; white-space: nowrap; }
+.theme-list .theme-all { display: inline-flex; width: fit-content; margin-top: clamp(2rem, 4vw, 3.5rem); padding-block: 0.6rem; color: var(--ink); font-size: 1rem; font-weight: 550; line-height: 1.5; letter-spacing: 0; }
+.theme-list .theme-all:hover { color: var(--ink); transform: none; }
 .theme-mini { display: none; flex: none; width: 46px; }
 .theme-fan { position: absolute; left: 0; top: 0; z-index: 1; pointer-events: none; }
 .theme-fan span:not(.face):not(.face *) { position: absolute; left: -95px; top: -142px; width: 190px; transform-origin: 50% 120%; transform: rotate(0deg) scale(0.3); opacity: 0; transition: transform 0.3s, opacity 0.2s; }
