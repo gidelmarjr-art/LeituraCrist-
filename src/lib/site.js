@@ -5,5 +5,9 @@ export const fullSite = import.meta.env.VITE_CATALOGO === 'true'
 // Use o título como está cadastrado. Lista vazia mostra todos os livros.
 export const houseFavorites = []
 
+// Quem fez o site, na página "Sobre". O botão do portfólio só aparece
+// quando o endereço completo (com https://) estiver preenchido.
+export const author = { name: 'Gidelmar Júnior', portfolio: 'https://www.gidelmarjr.dev/' }
+
 export const libraryPath = '/biblioteca'
 export const catalogPath = fullSite ? '/' : '/livros'

@@ -1,14 +1,18 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 
-// Menu do topo: a marcação desliza até a seção que está na tela.
+// Menu do topo: a marcação desliza até a seção que está na tela. Itens que são
+// páginas (sem #) ficam marcados quando são a página aberta.
 export default function NavSpy({ links }) {
   const nav = useRef(null)
   const mark = useRef(null)
+  const { pathname } = useLocation()
   const [active, setActive] = useState(null)
   const key = links.map(([href]) => href).join()
 
   useEffect(() => {
-    const ids = key.split(',')
+    const all = key.split(',')
+    const ids = all.filter((href) => href.startsWith('#'))
     let frame = 0
     const read = () => {
       frame = 0
@@ -16,7 +20,7 @@ export default function NavSpy({ links }) {
       setActive(ids.find((id) => {
         const box = document.getElementById(id.slice(1))?.getBoundingClientRect()
         return box && box.top <= line && box.bottom > line
-      }) ?? null)
+      }) ?? all.find((href) => href === pathname) ?? null)
     }
     const onScroll = () => { frame ||= requestAnimationFrame(read) }
     read()
@@ -27,7 +31,7 @@ export default function NavSpy({ links }) {
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onScroll)
     }
-  }, [key])
+  }, [key, pathname])
 
   useLayoutEffect(() => {
     const place = () => {
@@ -56,7 +60,12 @@ export default function NavSpy({ links }) {
   return (
     <nav className="spy" aria-label="Principal" ref={nav}>
       <span className="spy-mark" ref={mark} aria-hidden="true" />
-      {links.map(([href, label]) => <a key={href} href={href} aria-current={href === active ? 'location' : undefined}>{label}</a>)}
+      {links.map(([href, label]) => {
+        const current = href === active
+        return href.startsWith('#')
+          ? <a key={href} href={href} aria-current={current ? 'location' : undefined}>{label}</a>
+          : <Link key={href} to={href} aria-current={current ? 'page' : undefined}>{label}</Link>
+      })}
     </nav>
   )
 }

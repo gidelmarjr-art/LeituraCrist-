@@ -26,6 +26,7 @@ export default function Landing() {
   const links = [
     ...(ready ? [['#favoritos', 'Favoritos'], ['#biblioteca', 'Biblioteca'], ['#como-funciona', 'Como funciona'], ['#temas', 'Temas']] : []),
     ['#perguntas', 'Perguntas'],
+    ['/sobre', 'Sobre'],
   ]
 
   return (

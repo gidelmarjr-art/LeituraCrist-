@@ -18,7 +18,7 @@ import NotFound from './pages/NotFound'
 import RegisteredBooks from './pages/RegisteredBooks'
 import SubmitBook from './pages/SubmitBook'
 
-// Apresentação e Biblioteca, por enquanto só para quem digita /landing ou /biblioteca.
+// Apresentação e Biblioteca, por enquanto só para quem digita o endereço.
 // O roteador baixa a página antes de trocar de tela, sem piscar em branco.
 const page = (load) => ({ lazy: async () => ({ Component: (await load()).default }), HydrateFallback: () => null })
 
@@ -29,6 +29,7 @@ const formRoutes = [
     children: [
       { path: '/', element: <SubmitBook /> },
       { path: '/landing', ...page(() => import('./pages/landing/Landing')) },
+      { path: '/sobre', ...page(() => import('./pages/about/About')) },
       { path: '/biblioteca', ...page(() => import('./pages/library/Library')) },
       { path: '/biblioteca/:id', ...page(() => import('./pages/library/LibraryBook')) },
       {

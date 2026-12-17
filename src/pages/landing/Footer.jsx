@@ -11,13 +11,17 @@ export default function Footer({ links }) {
           <p className="brand">Leitura em Cristo</p>
           <p className="bottom-note">Livros cristãos indicados por pessoas da igreja.</p>
         </div>
-        <nav aria-labelledby="rodape-pagina">
-          <h2 id="rodape-pagina">{links ? 'Nesta página' : 'Site'}</h2>
-          {links ? links.filter(([href]) => href !== '#biblioteca').map(([href, label]) => <a key={href} href={href}>{label}</a>) : <Link to="/landing">Página inicial</Link>}
-        </nav>
-        <nav aria-labelledby="rodape-livros">
-          <h2 id="rodape-livros">Livros</h2>
+        {links && (
+          <nav aria-labelledby="rodape-pagina">
+            <h2 id="rodape-pagina">Nesta página</h2>
+            {links.filter(([href]) => href.startsWith('#') && href !== '#biblioteca').map(([href, label]) => <a key={href} href={href}>{label}</a>)}
+          </nav>
+        )}
+        <nav aria-labelledby="rodape-site">
+          <h2 id="rodape-site">Site</h2>
+          {!links && <Link to="/landing">Página inicial</Link>}
           <Link to={libraryPath}>Biblioteca</Link>
+          <Link to="/sobre">Sobre</Link>
           <Link to="/">Indicar um livro</Link>
         </nav>
       </div>
