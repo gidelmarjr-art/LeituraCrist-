@@ -4,9 +4,9 @@ import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import Arrow from '../../components/Arrow'
 import { useAppData } from '../../lib/AppData'
-import { catalogPath } from '../../lib/site'
 import { usePageTitle } from '../../lib/usePageTitle'
 import Arc from './Arc'
+import Footer from './Footer'
 import Journey from './Journey'
 import { isStill } from './motion'
 import Orbit from './Orbit'
@@ -50,7 +50,7 @@ export default function Landing() {
   const ready = mixed.length > 0
 
   return (
-    <div className="landing" onClick={glide}>
+    <div className="landing" id="inicio" onClick={glide}>
       <a className="skip-link" href="#conteudo">Ir para o conteúdo</a>
       <header className="top">
         <div className="wrap">
@@ -78,16 +78,7 @@ export default function Landing() {
         <Questions />
         <Closing books={mixed} />
       </main>
-      <footer className="bottom">
-        <div className="wrap">
-          <p className="brand">Leitura em Cristo</p>
-          <nav aria-label="Rodapé">
-            <Link to={catalogPath}>Livros cadastrados</Link>
-            <Link to="/">Indicar um livro</Link>
-            <a href="#perguntas">Perguntas</a>
-          </nav>
-        </div>
-      </footer>
+      <Footer ready={ready} />
     </div>
   )
 }
