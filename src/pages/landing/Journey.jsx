@@ -4,9 +4,9 @@ import { mix, phase, pinProgress, scrollToPin, useFrame } from './motion'
 import { RevealTitle } from './Reveal'
 
 const STEPS = [
-  ['Alguém indica', 'Uma pessoa da igreja conta qual livro a ajudou. Leva um minuto, sem criar conta.'],
-  ['Vai para a estante', 'O livro ganha lugar junto dos outros, organizado pelo tema.'],
-  ['Chega até você', 'Quem está começando encontra um título e já sabe por onde ir.'],
+  ['Alguém indica', 'Uma pessoa cristã lê um livro que fez diferença na sua caminhada e quer que outros também o conheçam. Ela abre o formulário e informa o título, o autor e o tema. Se quiser, acrescenta a sinopse e a capa, sem criar conta e sem dizer o nome.'],
+  ['Vai para a estante', 'A indicação entra na Biblioteca na mesma hora, ao lado dos outros livros do mesmo tema. Se aquele título já estiver lá, o formulário avisa, e assim cada livro aparece uma vez só.'],
+  ['Chega até você', 'Quem está começando na fé, ou procura a próxima leitura, encontra o livro pelo título, pelo autor ou pelo tema. Lê a sinopse, escolhe com calma, e a leitura de uma pessoa vira o começo de outra.'],
 ]
 const COUNT = 9
 const MIDDLE = 4

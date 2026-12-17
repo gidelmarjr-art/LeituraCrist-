@@ -229,7 +229,7 @@ html:has(.menu[open]) { overflow: hidden; }
 .journey-steps { display: flex; gap: 4px; padding: 5px; border-radius: 999px; background: #e9efe8; }
 .journey-steps button { min-height: 44px; padding: 0 1.4rem; border: 0; border-radius: 999px; background: none; color: var(--soft); font-weight: 550; transition: background-color 0.35s, color 0.35s; }
 .journey-steps [aria-pressed='true'] { background: var(--ink); color: #fff; }
-.journey-text { max-width: 34rem; font-size: 1.1875rem; line-height: 1.45; text-wrap: balance; }
+.journey-text { max-width: 44rem; min-height: 4.35em; font-size: clamp(1.0625rem, 0.9rem + 0.45vw, 1.3125rem); line-height: 1.45; text-wrap: balance; }
 .journey-stage { position: relative; min-height: 0; }
 .journey-book { position: absolute; left: 50%; top: 50%; width: var(--w); will-change: transform; }
 .journey-book .face { box-shadow: 0 14px 30px rgb(15 26 21 / 0.2); }
@@ -330,7 +330,7 @@ html:has(.menu[open]) { overflow: hidden; }
   .sheet-cover { order: -1; width: min(48vw, 30vh); }
   .sheet-synopsis { -webkit-line-clamp: 5; }
   .journey-steps button { padding-inline: 0.8rem; font-size: 0.875rem; }
-  .journey-text { min-height: 4.4em; font-size: 1.0625rem; }
+  .journey-text { min-height: 8.8em; font-size: 1rem; line-height: 1.4; }
   .doors-text { width: 70%; gap: 1.25rem; }
   .door { grid-template-columns: repeat(2, 1fr); gap: 0.6rem; }
   .door-column { gap: 0.6rem; }
