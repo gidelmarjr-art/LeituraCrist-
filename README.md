@@ -64,7 +64,7 @@ Importe o repositório e cadastre as mesmas variáveis **antes** do build. Sem a
 Os livros aparecem no Supabase, em **Table Editor > books**. É lá que se corrige ou apaga um cadastro.
 
 - **Categoria "Outra":** o que a pessoa escreveu fica em `custom_category`, e `category_id` fica vazio. Para adotar a categoria, crie-a em `categories` e aponte o livro para ela.
-- **Favoritos da casa:** escolha os livros pelo título em `houseFavorites`, em `src/lib/site.js`. Com a lista vazia, a landing mostra todos.
+- **Favoritos da casa:** escolha os livros pelo título em `houseFavorites`, em `src/lib/site.js`. Aparecem até 10; com a lista vazia, o site escolhe 10 de temas variados.
 - **Autor e portfólio** da página Sobre: `author`, no mesmo arquivo.
 
 ### Quem pode cadastrar

@@ -7,8 +7,8 @@ import Face, { useSpine } from './Face'
 import { clamp, isStill, smooth, useFrame } from './motion'
 import { RevealTitle } from './Reveal'
 
-const MAX = 24
-const MIN = 15
+const MAX = 10 // favoritos mostrados no arco
+const MIN = 9 // com menos livros que isso, a lista se repete para preencher os lados
 const THICK = 0.27 // espessura do livro em relação à largura
 const EYE = 1500 // a mesma distância do perspective no CSS
 const coverWidth = (box) => Math.min(box.width * 0.4, box.height * 0.5)
@@ -17,7 +17,7 @@ const wrap = (n, size) => ((n % size) + size) % size
 
 function pickFavorites(books) {
   const chosen = favoritesOf(books)
-  return chosen.length ? chosen : books.slice(0, MAX)
+  return (chosen.length ? chosen : books).slice(0, MAX)
 }
 
 // Favoritos em arco: arrastar, setas ou clique passam os livros, e o do centro

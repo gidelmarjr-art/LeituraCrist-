@@ -2,7 +2,8 @@
 // VITE_CATALOGO=true liga o acervo público completo, com login.
 export const fullSite = import.meta.env.VITE_CATALOGO === 'true'
 // Títulos que aparecem em "Favoritos da casa", na landing, nesta ordem.
-// Use o título como está cadastrado. Lista vazia mostra todos os livros.
+// Use o título como está cadastrado. Aparecem até 10; com a lista vazia, o site
+// escolhe 10 livros de temas variados.
 export const houseFavorites = []
 
 // Quem fez o site, na página "Sobre". O botão do portfólio só aparece
