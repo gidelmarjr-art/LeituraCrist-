@@ -4,6 +4,8 @@ const CLOTH = {
   'doutrina-basica': ['#2b6b7a', '#ffffff'],
   devocional: ['#b9c9b0', '#1b2a23'],
   apologetica: ['#8c3432', '#ffffff'],
+  ficcao: ['#4a5a8c', '#ffffff'],
+  literatura: ['#c9764a', '#1b2a23'],
   'familia-e-casamento': ['#d0a044', '#1b2a23'],
   juventude: ['#79ac72', '#14211b'],
   biografias: ['#6b4c3d', '#ffffff'],
