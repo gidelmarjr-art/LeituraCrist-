@@ -1,102 +1,72 @@
-# Leitura em Cristo
+<h1 align="center">Leitura em Cristo</h1>
 
-Uma biblioteca de livros cristãos feita de indicações. Pessoas da igreja indicam os livros que as ajudaram, e quem está começando na fé, ou quer crescer nela, encontra por onde continuar a leitura.
+<p align="center">
+  Uma biblioteca de livros cristãos feita de indicações.<br>
+  <b>Que a leitura de uma pessoa vire o começo de outra.</b>
+</p>
 
-**A ideia principal:** que a leitura de uma pessoa vire o começo de outra.
+<img src="docs/imagens/abertura.jpg" alt="Abertura do site, com capas de livros girando em volta da frase Comece no começo" width="100%">
 
-## O que o site faz
+## A ideia
 
-- **Recebe indicações** por um formulário aberto, sem login. Ele pede os dados do livro, não os da pessoa.
-- **Evita repetições:** o mesmo título do mesmo autor não entra duas vezes, mesmo escrito com outros acentos, maiúsculas ou pontuação.
-- **Organiza por tema**, com busca por título ou autor, capa e sinopse completa.
-- **Apresenta o projeto** em uma página animada, feita com os livros cadastrados.
+Quem começa na fé nem sempre sabe qual livro abrir primeiro. O Leitura em Cristo junta, em um só lugar, os livros que já ajudaram pessoas da igreja, separados por tema e com sinopse.
 
-O site não vende nem hospeda livros.
+## Favoritos da casa
 
-## Páginas
+Dez livros em um arco que gira com o arraste ou com as setas. O do centro se vira da lombada para a capa.
 
-| Endereço | O que é |
-| --- | --- |
-| `/` | Formulário para indicar um livro (link principal) |
-| `/livros` | Lista do que já foi cadastrado, com busca e filtro |
-| `/landing` | Apresentação animada do projeto |
-| `/biblioteca` | Capas com busca, temas e ordem |
-| `/biblioteca/:id` | Um livro, com a sinopse completa |
-| `/sobre` | A ideia do projeto e quem fez |
+<img src="docs/imagens/favoritos.jpg" alt="Favoritos da casa: livros de lado em arco, com a capa do livro central virada para a frente" width="100%">
 
-**Fase atual:** o endereço principal é só o cadastro. `/landing`, `/biblioteca` e `/sobre` têm links entre si, mas nada no formulário ou em `/livros` leva até elas. O site também pede aos buscadores para não aparecer.
+## A Biblioteca
 
-## Tecnologias
+Paredes de livros se abrem como portas conforme a página desce.
 
-React 18, React Router 7 e Vite 7 no site; Supabase para o banco de dados e as capas; Vercel para publicar. Os estilos são CSS puro e as animações são próprias, sem biblioteca. Quem desativa animações no aparelho vê tudo parado.
+<img src="docs/imagens/entrada-biblioteca.jpg" alt="Entrada da Biblioteca entre duas paredes de livros abertas como portas" width="100%">
 
-## Rodar no computador
+Lá dentro, dá para buscar por título ou autor, filtrar por tema e ler a sinopse completa.
 
-Precisa do Node.js 20.19 ou mais novo (na linha 22, a partir da 22.12).
+<table>
+  <tr>
+    <td width="50%"><img src="docs/imagens/biblioteca.jpg" alt="Biblioteca com a lista de temas e as capas dos livros"></td>
+    <td width="50%"><img src="docs/imagens/livro.jpg" alt="Página de um livro com a capa e a sinopse completa"></td>
+  </tr>
+</table>
 
-```
-npm install
-npm run dev
-```
+## Como um livro chega até você
 
-Sem configurar o Supabase, o site abre em **modo demonstração**: os cadastros ficam só no navegador.
+Alguém indica, o livro vai para a estante e encontra o próximo leitor. Para indicar, basta preencher os dados do livro: não é preciso ter conta nem se identificar.
 
-## Conectar ao Supabase
+<table>
+  <tr>
+    <td width="50%"><img src="docs/imagens/como-funciona.jpg" alt="Livros indicados enfileirados em uma estante"></td>
+    <td width="50%"><img src="docs/imagens/formulario.jpg" alt="Formulário com a pergunta Qual livro você indica?"></td>
+  </tr>
+</table>
 
-1. Crie um projeto em supabase.com.
-2. No **SQL Editor**, execute os arquivos de `supabase/migrations/` em ordem de nome.
-3. Copie `.env.example` para `.env.local` e preencha:
+## Sobre o projeto
 
-| Variável | Valor |
-| --- | --- |
-| `VITE_SUPABASE_URL` | Endereço do projeto |
-| `VITE_SUPABASE_PUBLISHABLE_KEY` | Chave **pública**, começa com `sb_publishable_` |
-| `VITE_CATALOGO` | `false` na fase atual |
+<table>
+  <tr>
+    <td width="50%"><img src="docs/imagens/sobre.jpg" alt="Página Sobre o projeto, com a apresentação e uma fileira de capas"></td>
+    <td width="50%"><img src="docs/imagens/faca-parte.jpg" alt="Convite Faça parte, com um leque de livros e um livro em branco escrito Seu livro aqui"></td>
+  </tr>
+</table>
 
-Nunca use a chave `sb_secret_`: tudo que começa com `VITE_` fica visível no site. Se ela for colocada por engano, o build para e avisa.
+## No celular
 
-## Publicar na Vercel
-
-Importe o repositório e cadastre as mesmas variáveis **antes** do build. Sem as do Supabase, o site publicado mostra "Formulário indisponível" e diz qual variável falta.
-
-## Cuidar dos livros
-
-Os livros aparecem no Supabase, em **Table Editor > books**. É lá que se corrige ou apaga um cadastro.
-
-- **Categoria "Outra":** o que a pessoa escreveu fica em `custom_category`, e `category_id` fica vazio. Para adotar a categoria, crie-a em `categories` e aponte o livro para ela.
-- **Favoritos da casa:** escolha os livros pelo título em `houseFavorites`, em `src/lib/site.js`. Aparecem até 10; com a lista vazia, o site escolhe 10 de temas variados.
-- **Autor e portfólio** da página Sobre: `author`, no mesmo arquivo.
-
-### Quem pode cadastrar
-
-Qualquer pessoa com o endereço do site, que não tem senha. Visitantes só enviam livros novos: não editam nem apagam nada. Para fechar os envios, execute no SQL Editor:
-
-```sql
-drop policy "Livros: formulário cadastra sem login" on public.books;
-drop policy "Capas: formulário envia sem login" on storage.objects;
-```
-
-## Onde fica cada coisa
-
-```
-src/
-  pages/landing/   apresentação, topo, menus, rodapé e animações
-  pages/library/   Biblioteca e página de cada livro
-  pages/about/     página Sobre
-  pages/           formulário, lista de cadastrados e telas do acervo com login
-  components/      estante, capas, grade e layout
-  lib/site.js      fase do site, favoritos e autor
-  lib/api.js       escolhe entre o Supabase e o modo demonstração
-  lib/books.js     busca, repetidos e cores por categoria
-supabase/          tabelas, regras de acesso e livros de exemplo (seed.sql)
-```
-
-## Acervo com login
-
-O código também tem uma versão com login, em que cada pessoa edita os livros que cadastrou. Ela está desligada e liga com `VITE_CATALOGO=true`. Nesse modo, `/landing`, `/biblioteca` e `/sobre` ainda não estão ligadas.
-
-Quando o site for aberto ao público, remova a linha `robots` do `index.html`.
+<table>
+  <tr>
+    <td width="25%"><img src="docs/imagens/celular-abertura.jpg" alt="Abertura do site no celular"></td>
+    <td width="25%"><img src="docs/imagens/celular-menu.jpg" alt="Menu em tela cheia no celular"></td>
+    <td width="25%"><img src="docs/imagens/celular-biblioteca.jpg" alt="Biblioteca no celular"></td>
+    <td width="25%"><img src="docs/imagens/celular-faca-parte.jpg" alt="Convite Faça parte no celular"></td>
+  </tr>
+</table>
 
 ## Quem fez
 
-Criado e desenvolvido por **Gidelmar Júnior**: [gidelmarjr.dev](https://www.gidelmarjr.dev/)
+Criado e desenvolvido por **Gidelmar Júnior**, um jovem cristão com o desejo de aproximar pessoas de Cristo através dos livros.
+
+**[Conheça meu portfólio](https://www.gidelmarjr.dev/)**
+
+<sub>Feito com React, Vite e Supabase. Este repositório é só uma apresentação do projeto: o código não está disponível para uso, cópia ou distribuição. As capas pertencem aos seus autores e editoras.</sub>
