@@ -70,21 +70,21 @@ Cada área do site tem a sua pasta em `features`, com as telas, os estilos e as 
 ```
 src/
 ├── main.jsx            liga o app
-├── app/                rotas e contagem de visitas
+├── app/                rotas, endereços antigos e contagem de visitas
 ├── config/             ajustes do site: favoritos da casa, autor, fase atual
 ├── data/               acesso ao Supabase, modo demonstração e estado compartilhado
 ├── hooks/              hooks reutilizáveis
 ├── lib/                regras puras: livros, busca, tema claro e escuro
 ├── components/         peças usadas em várias áreas: capa, seta, botão de tema
-├── layouts/            moldura das páginas do formulário
+├── layouts/            moldura do acervo com login
 ├── styles/             estilo global
 └── features/
     ├── site/           base do site público: topo, menu, rodapé e animações
     ├── landing/        apresentação: órbita, favoritos, portas, como funciona
     ├── library/        Biblioteca e página de cada livro
     ├── about/          página Sobre
-    ├── submit/         formulário de indicação
-    ├── books/          lista de livros cadastrados
+    ├── submit/         formulário de indicação (/indicar)
+    ├── books/          acervo com login, guardado para uma fase futura
     ├── panel/          painel com estatísticas e aprovação das indicações
     └── auth/           entrada com conta
 

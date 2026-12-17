@@ -8,6 +8,7 @@ import Shell from '../site/Shell'
 import BookTile from './BookTile'
 import Picker from './Picker'
 import SearchBox from './SearchBox'
+import { submitPath } from '../../config/site'
 
 const byText = (key) => (a, b) => normalize(a[key]).localeCompare(normalize(b[key]), 'pt-BR')
 const ORDERS = {
@@ -104,7 +105,7 @@ export default function Library() {
           {status === 'ready' && books.length === 0 && (
             <div className="library-empty">
               <p>A biblioteca ainda está vazia.</p>
-              <Link className="cta" to="/">Indicar o primeiro livro</Link>
+              <Link className="cta" to={submitPath}>Indicar o primeiro livro</Link>
             </div>
           )}
         </div>

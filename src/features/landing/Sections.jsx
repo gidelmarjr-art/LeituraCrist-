@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import Arrow from '../../components/Arrow'
 import Face from '../site/Face'
 import Reveal, { RevealTitle } from '../site/Reveal'
+import { submitPath } from '../../config/site'
 
 const QUESTIONS = [
   ['Para quem procura um livro', [
@@ -61,7 +62,7 @@ export function Closing({ books }) {
       <div className="wrap">
         <RevealTitle text="Qual livro marcou você?" />
         <Reveal as="p" className="rise" delay={0.15}>Sua indicação pode ser o começo de alguém.</Reveal>
-        <Reveal className="rise" delay={0.25}><Link className="cta cta-light" to="/">Indicar um livro<Arrow /></Link></Reveal>
+        <Reveal className="rise" delay={0.25}><Link className="cta cta-light" to={submitPath}>Indicar um livro<Arrow /></Link></Reveal>
       </div>
       {books.length > 0 && (
         <Reveal className="heap" aria-hidden="true">

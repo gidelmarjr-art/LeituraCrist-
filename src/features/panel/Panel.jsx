@@ -47,7 +47,7 @@ function Frame({ user, tabs, children }) {
         </Link>
         {tabs}
         <div className="dash-top-end">
-          <Link className="dash-link" to="/landing" target="_blank">Ver o site</Link>
+          <Link className="dash-link" to="/" target="_blank">Ver o site</Link>
           <ThemeToggle />
           {user && <button type="button" className="dash-button dash-button-quiet" onClick={() => api.signOut().catch((e) => alert(e.message))}>Sair</button>}
         </div>

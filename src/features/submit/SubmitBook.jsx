@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import Arrow from '../../components/Arrow'
 import BookStage from './BookStage'
 import CatalogStatus from '../../components/CatalogStatus'
@@ -7,6 +8,7 @@ import { useAppData } from '../../data/AppData'
 import { missingConfig } from '../../data/supabase'
 import { usePageTitle } from '../../hooks/usePageTitle'
 import { Form } from './BookForm'
+import { libraryPath } from '../../config/site'
 
 // Página única da fase atual: quem abre o link cadastra, sem login.
 export default function SubmitBook() {
@@ -54,7 +56,10 @@ function Submitted({ book, onAgain }) {
           <p>{book.author}</p>
           <p className="hint">{category?.name ?? book.custom_category}</p>
           <p className="review-note">Aguardando análise</p>
-          <button type="button" className="button" onClick={onAgain}>Indicar outro livro<Arrow /></button>
+          <div className="row">
+            <button type="button" className="button" onClick={onAgain}>Indicar outro livro<Arrow /></button>
+            <Link className="text-button" to={libraryPath}>Ir para a Biblioteca</Link>
+          </div>
         </section>
       </div>
     </div>

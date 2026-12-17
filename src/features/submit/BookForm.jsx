@@ -7,6 +7,7 @@ import { useAppData } from '../../data/AppData'
 import { bookKey, clothStyle, isHttpUrl, normalize } from '../../lib/books'
 import { usePageTitle } from '../../hooks/usePageTitle'
 import NotFound from '../books/NotFound'
+import { bookPath } from '../../config/site'
 
 const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp']
 const MAX_IMAGE = 3 * 1024 * 1024
@@ -160,7 +161,7 @@ export function Form({ book, onSaved, heading, intro }) {
             <div role="status">
               {sameBook && (
                 <p className="field-error">
-                  Este livro já está cadastrado. <Link to={`/livro/${sameBook.id}`} target="_blank">Ver o livro</Link>
+                  Este livro já está cadastrado. <Link to={bookPath(sameBook.id)} target="_blank">Ver o livro</Link>
                 </p>
               )}
               {!sameBook && sameTitle && <p className="hint">Já temos “{sameTitle.title}”, de {sameTitle.author}. Se for o mesmo livro, não precisa cadastrar de novo.</p>}

@@ -6,6 +6,7 @@ import ThemeToggle from '../../components/ThemeToggle'
 import Footer from './Footer'
 import MobileMenu from './MobileMenu'
 import { isStill } from './motion'
+import { submitPath } from '../../config/site'
 
 // Links internos deslizam até a seção e levam o foco junto.
 function glide(event) {
@@ -26,13 +27,13 @@ export default function Shell({ middle, links, children }) {
       <a className="skip-link" href="#conteudo">Ir para o conteúdo</a>
       <header className="top">
         <div className="wrap">
-          <Link to="/landing" className="brand">
+          <Link to="/" className="brand">
             <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" /><path d="M16 10.5C13.5 8.8 10.500 8.400 7.500 8.800v13c3-.4 6 0 8.500 1.700 2.500-1.700 5.500-2.100 8.500-1.700v-13c-3-.4-6 0-8.500 1.700zm0 0v13" /></svg>
             Leitura em Cristo
           </Link>
           {middle}
           <div className="top-end">
-            <Link className="cta cta-quiet" to="/">Indicar um livro<Arrow /></Link>
+            <Link className="cta cta-quiet" to={submitPath}>Indicar um livro<Arrow /></Link>
             <ThemeToggle />
             <MobileMenu links={links} />
           </div>

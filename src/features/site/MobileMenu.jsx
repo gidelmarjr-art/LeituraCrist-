@@ -2,10 +2,10 @@ import { useEffect, useRef } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import Arrow from '../../components/Arrow'
 import ThemeToggle from '../../components/ThemeToggle'
-import { libraryPath } from '../../config/site'
+import { libraryPath, submitPath } from '../../config/site'
 import { useActive } from './NavSpy'
 
-const PAGES = [['/landing', 'Início'], [libraryPath, 'Biblioteca'], ['/sobre', 'Sobre']]
+const PAGES = [['/', 'Início'], [libraryPath, 'Biblioteca'], ['/sobre', 'Sobre']]
 
 // Menu em tela cheia para telas em que os links do topo não cabem. Nas páginas
 // com seções, mostra também os atalhos delas.
@@ -47,7 +47,7 @@ export default function MobileMenu({ links = [] }) {
             {sections.map(([href, label]) => <a key={href} href={href} aria-current={href === active ? 'location' : undefined}>{label}</a>)}
           </nav>
         )}
-        <Link className="cta cta-light" to="/">Indicar um livro<Arrow /></Link>
+        <Link className="cta cta-light" to={submitPath}>Indicar um livro<Arrow /></Link>
       </dialog>
     </>
   )

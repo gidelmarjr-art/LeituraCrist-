@@ -2,7 +2,7 @@ import './about.css'
 import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import Arrow from '../../components/Arrow'
-import { author, libraryPath } from '../../config/site'
+import { author, libraryPath, submitPath } from '../../config/site'
 import { usePageTitle } from '../../hooks/usePageTitle'
 import { useCollection } from '../site/collection'
 import Face from '../site/Face'
@@ -12,7 +12,7 @@ import Reveal, { RevealTitle } from '../site/Reveal'
 import Shell from '../site/Shell'
 import { FACTS } from './facts'
 
-const LINKS = [['/landing', 'Início'], [libraryPath, 'Biblioteca'], ['/sobre', 'Sobre']]
+const LINKS = [['/', 'Início'], [libraryPath, 'Biblioteca'], ['/sobre', 'Sobre']]
 
 const INTRO = 'Quem começa na fé nem sempre sabe qual livro abrir primeiro. O Leitura em Cristo junta, em um só lugar, os livros que já ajudaram pessoas da igreja.'
 
@@ -78,7 +78,7 @@ export default function About() {
           <Reveal as="p" className="rise" delay={0.1}>Encontre sua próxima leitura ou indique um livro que ajudou você.</Reveal>
           <Reveal className="rise actions" delay={0.2}>
             <Link className="cta" to={libraryPath}>Entrar na Biblioteca<Arrow /></Link>
-            <Link className="cta cta-quiet" to="/">Indicar um livro</Link>
+            <Link className="cta cta-quiet" to={submitPath}>Indicar um livro</Link>
           </Reveal>
         </div>
         {books.length > 0 && <Fan books={books} />}
@@ -134,7 +134,7 @@ function Fan({ books }) {
           <div key={i} className="fan-card" ref={(el) => { cards.current[i] = el }} style={{ zIndex: SIDE + 1 - Math.abs(side) }} aria-hidden={side ? 'true' : undefined}>
             {side
               ? <Face book={books[(i + 3) % books.length]} />
-              : <Link className="fan-yours" to="/"><span>Seu livro aqui</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16" /></svg></Link>}
+              : <Link className="fan-yours" to={submitPath}><span>Seu livro aqui</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16" /></svg></Link>}
           </div>
         )
       })}

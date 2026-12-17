@@ -26,7 +26,7 @@ export default function BookStage({ title, text, book, category, spin = false })
         <div className="stage-top a-up">
           <p className="seal">Leitura em Cristo</p>
           <div className="stage-tools">
-            {!fullSite && <Link to="/livros">Ver livros cadastrados</Link>}
+            {!fullSite && <Link to="/">Voltar ao site</Link>}
             <ThemeToggle className="theme-toggle-light" />
           </div>
         </div>

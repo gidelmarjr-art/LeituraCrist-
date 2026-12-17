@@ -65,8 +65,7 @@ export function byTheme(books, categories) {
 }
 
 const PAGES = {
-  '/': 'Formulário de indicação', '/landing': 'Apresentação', '/biblioteca': 'Biblioteca',
-  '/sobre': 'Sobre', '/livros': 'Livros cadastrados',
+  '/': 'Apresentação', '/indicar': 'Formulário de indicação', '/biblioteca': 'Biblioteca', '/sobre': 'Sobre',
 }
 const bookId = (path) => path.match(/^\/(?:biblioteca|livro)\/([0-9a-f-]{36})$/)?.[1]
 

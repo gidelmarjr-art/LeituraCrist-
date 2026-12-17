@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { libraryPath } from '../../config/site'
+import { libraryPath, submitPath } from '../../config/site'
 import { clamp, isStill, smooth, useFrame } from './motion'
 
 export default function Footer({ links }) {
@@ -19,10 +19,10 @@ export default function Footer({ links }) {
         )}
         <nav aria-labelledby="rodape-site">
           <h2 id="rodape-site">Site</h2>
-          {!links && <Link to="/landing">Página inicial</Link>}
+          {!links && <Link to="/">Página inicial</Link>}
           <Link to={libraryPath}>Biblioteca</Link>
           <Link to="/sobre">Sobre</Link>
-          <Link to="/">Indicar um livro</Link>
+          <Link to={submitPath}>Indicar um livro</Link>
         </nav>
       </div>
       <div className="wrap bottom-end">

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Arrow from '../../components/Arrow'
-import { libraryPath } from '../../config/site'
+import { libraryPath, submitPath } from '../../config/site'
 import Face, { useSpine } from '../site/Face'
 import { clamp, isStill, useFrame } from '../site/motion'
 
@@ -224,7 +224,7 @@ export default function Orbit({ books, themes, total }) {
           <button type="button" className="cta" onClick={() => { setTheme(null); setMode(mode === 'grid' ? 'orbit' : 'grid') }} disabled={!orbit.length}>
             {mode === 'grid' ? 'Voltar à órbita' : 'Ver os livros'}<Arrow />
           </button>
-          <Link className="cta cta-quiet" to="/">Indicar um livro</Link>
+          <Link className="cta cta-quiet" to={submitPath}>Indicar um livro</Link>
         </div>
         <div className="themes" role="group" aria-label="Filtrar por tema">
           {themes.slice(0, 4).map((t) => (
