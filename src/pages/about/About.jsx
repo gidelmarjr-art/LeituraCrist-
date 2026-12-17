@@ -10,18 +10,11 @@ import { isStill, phase, useFrame } from '../landing/motion'
 import NavSpy from '../landing/NavSpy'
 import Reveal, { RevealTitle } from '../landing/Reveal'
 import Shell from '../landing/Shell'
+import { FACTS } from './facts'
 
 const LINKS = [['/landing', 'Início'], [libraryPath, 'Biblioteca'], ['/sobre', 'Sobre']]
 
 const INTRO = 'Quem começa na fé nem sempre sabe qual livro abrir primeiro. O Leitura em Cristo junta, em um só lugar, os livros que já ajudaram pessoas da igreja.'
-
-const FACTS = [
-  ['Feito de indicações', 'Cada livro está na Biblioteca porque alguém da igreja o indicou. Não há anúncio nem lista pronta.'],
-  ['Aberto a quem tem o link', 'Dá para consultar e indicar livros sem criar conta, sem senha e sem pagar.'],
-  ['Ninguém precisa se identificar', 'O formulário pede os dados do livro. Não pede nome, e\u2011mail nem telefone de quem indica.'],
-  ['Cada livro entra uma vez só', 'Se o título já existir com o mesmo autor, o formulário avisa e mostra o livro que está na Biblioteca.'],
-  ['Um guia, não uma livraria', 'O site mostra do que o livro trata e, quando há, um link para saber mais. Ele não vende nem guarda os livros.'],
-]
 
 export default function About() {
   usePageTitle('Sobre')

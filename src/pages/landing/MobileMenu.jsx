@@ -11,7 +11,7 @@ const PAGES = [['/landing', 'Início'], [libraryPath, 'Biblioteca'], ['/sobre', 
 export default function MobileMenu({ links = [] }) {
   const dialog = useRef(null)
   const { pathname } = useLocation()
-  const sections = links.filter(([href]) => href.startsWith('#') && href !== '#biblioteca')
+  const sections = links.filter(([href]) => href.startsWith('#') && !['#biblioteca', '#sobre'].includes(href))
   const active = useActive(links)
 
   // Se a janela ficar larga, o menu do topo volta e este se fecha.

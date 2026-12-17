@@ -1,74 +1,12 @@
-import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Arrow from '../../components/Arrow'
-import { libraryPath } from '../../lib/site'
 import Face from './Face'
-import { isStill, useFrame } from './motion'
 import Reveal, { RevealTitle } from './Reveal'
-
-// Temas em letras enormes: passar o mouse faz três capas seguirem o cursor.
-export function Themes({ themes }) {
-  const section = useRef(null)
-  const fan = useRef(null)
-  const pointer = useRef({ x: 0, y: 0, cx: 0, cy: 0, lean: 0 })
-  const [active, setActive] = useState(-1)
-  const [shown, setShown] = useState(0)
-
-  useFrame(section, (dt) => {
-    const p = pointer.current
-    const follow = isStill() ? 1 : 1 - Math.exp(-dt * 9)
-    const step = (p.x - p.cx) * follow
-    p.cx += step
-    p.cy += (p.y - p.cy) * follow
-    p.lean += (Math.max(-16, Math.min(16, step * 0.9)) - p.lean) * follow
-    fan.current.style.transform = `translate(${p.cx.toFixed(1)}px, ${p.cy.toFixed(1)}px) rotate(${p.lean.toFixed(2)}deg)`
-  })
-
-  function enter(i) {
-    setActive(i)
-    setShown(i)
-  }
-  return (
-    <section
-      className="theme-list" id="temas" ref={section} onPointerLeave={() => setActive(-1)}
-      onPointerMove={(event) => {
-        const box = section.current.getBoundingClientRect()
-        // O leque fica à direita para não cobrir o nome do tema.
-        pointer.current.x = Math.max(event.clientX - box.left + 190, box.width * 0.64)
-        pointer.current.y = event.clientY - box.top
-      }}
-    >
-      <div className="wrap">
-        <RevealTitle text="Escolha pelo que você procura" />
-        <ul>
-          {themes.map((theme, i) => (
-            <Reveal as="li" key={theme.slug} className="rise" delay={(i % 4) * 0.06}>
-              <Link
-                to={`${libraryPath}?categoria=${theme.slug}`}
-                className={active >= 0 && active !== i ? 'dim' : ''} onPointerEnter={() => enter(i)}
-              >
-                <span>{theme.name}</span>
-                <span className="theme-mini" aria-hidden="true"><Face book={theme.books[0]} /></span>
-                <small>{theme.books.length === 1 ? '1 livro' : `${theme.books.length} livros`}</small>
-              </Link>
-            </Reveal>
-          ))}
-        </ul>
-        <Link className="cta cta-light theme-all" to={libraryPath}>Ver a biblioteca completa<Arrow /></Link>
-      </div>
-      <div className={`theme-fan ${active >= 0 ? 'on' : ''}`} ref={fan} aria-hidden="true">
-        {themes[shown]?.books.slice(0, 3).map((book, i, all) => (
-          <span key={`${shown}-${book.id}`} style={{ '--i': i - (all.length - 1) / 2 }}><Face book={book} /></span>
-        ))}
-      </div>
-    </section>
-  )
-}
 
 const QUESTIONS = [
   ['Para quem procura um livro', [
     ['O que é o Leitura em Cristo?', 'Uma estante de livros cristãos montada por pessoas da igreja. Cada livro está aqui porque alguém o indicou, para ajudar quem está começando na fé ou procura a próxima leitura.'],
-    ['Não sei por onde começar. O que eu faço?', 'Veja os Favoritos da casa ou escolha um dos temas desta página. Ao abrir um livro, você lê do que ele trata antes de decidir.'],
+    ['Não sei por onde começar. O que eu faço?', 'Veja os Favoritos da casa ou abra a Biblioteca e escolha um tema. Ao abrir um livro, você lê do que ele trata antes de decidir.'],
     ['Posso ler os livros por aqui?', 'Não. O site só indica o que ler e não guarda os livros. Alguns trazem um link para você saber mais.'],
     ['Como encontro um livro específico?', 'Na Biblioteca, busque pelo título ou pelo autor, com ou sem acento. Também dá para filtrar por tema.'],
     ['Preciso pagar ou criar conta?', 'Não. Quem tem o link consulta os livros e indica um novo, sem conta, senha ou pagamento.'],

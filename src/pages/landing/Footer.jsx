@@ -14,7 +14,7 @@ export default function Footer({ links }) {
         {links && (
           <nav aria-labelledby="rodape-pagina">
             <h2 id="rodape-pagina">Nesta página</h2>
-            {links.filter(([href]) => href.startsWith('#') && href !== '#biblioteca').map(([href, label]) => <a key={href} href={href}>{label}</a>)}
+            {links.filter(([href]) => href.startsWith('#') && !['#biblioteca', '#sobre'].includes(href)).map(([href, label]) => <a key={href} href={href}>{label}</a>)}
           </nav>
         )}
         <nav aria-labelledby="rodape-site">
