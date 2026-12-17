@@ -1,5 +1,5 @@
 import './library.css'
-import { useMemo } from 'react'
+import { useMemo, useRef } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { filterBooks, normalize } from '../../lib/books'
 import { usePageTitle } from '../../lib/usePageTitle'
@@ -16,6 +16,8 @@ const ORDERS = {
 }
 
 export default function Library() {
+  const sheet = useRef(null)
+  const top = useRef(null)
   usePageTitle('Biblioteca')
   const { books, themes, status, error, reload } = useCollection()
   // Busca, tema e ordem ficam no endereço: dá para compartilhar e voltar sem perder.
@@ -38,6 +40,13 @@ export default function Library() {
     setParams(next, options)
   }
 
+  // No celular a lista de temas fica em uma folha; depois da escolha, volta ao início dos resultados.
+  function pickInSheet(slug) {
+    set('categoria', slug)
+    sheet.current.close()
+    if (top.current.getBoundingClientRect().top < 0) top.current.scrollIntoView()
+  }
+
   const loading = status === 'loading' && books.length === 0
   return (
     <Shell middle={<SearchBox value={query} onChange={(value) => set('busca', value)} />}>
@@ -50,18 +59,11 @@ export default function Library() {
         {books.length > 0 && (
           <aside className="library-themes" aria-label="Filtrar por tema">
             <h2>Temas</h2>
-            <div>
-              <button type="button" aria-pressed={!theme} onClick={() => set('categoria', '')}>Todos<small>{books.length}</small></button>
-              {themes.map((t) => (
-                <button key={t.slug} type="button" aria-pressed={t === theme} onClick={() => set('categoria', t === theme ? '' : t.slug)}>
-                  {t.name}<small>{t.books.length}</small>
-                </button>
-              ))}
-            </div>
+            <ThemeButtons total={books.length} themes={themes} theme={theme} onPick={(slug) => set('categoria', slug)} />
           </aside>
         )}
 
-        <div className="library-results">
+        <div className="library-results" ref={top}>
           {books.length > 0 && (
             <div className="library-bar">
               <p role="status">
@@ -107,7 +109,37 @@ export default function Library() {
             </div>
           )}
         </div>
+
+        {books.length > 0 && (
+          <div className="theme-float">
+            <button type="button" className="cta" aria-haspopup="dialog" onClick={() => sheet.current.showModal()}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4" /></svg>Temas
+            </button>
+          </div>
+        )}
+        <dialog className="theme-sheet" ref={sheet} aria-labelledby="folha-temas" onClick={(event) => event.target === sheet.current && sheet.current.close()}>
+          <div className="library-themes">
+            <div className="theme-sheet-head">
+              <h2 id="folha-temas">Temas</h2>
+              <button type="button" className="round" aria-label="Fechar" onClick={() => sheet.current.close()}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+            </div>
+            <ThemeButtons total={books.length} themes={themes} theme={theme} onPick={pickInSheet} />
+          </div>
+        </dialog>
       </div>
     </Shell>
+  )
+}
+
+function ThemeButtons({ total, themes, theme, onPick }) {
+  return (
+    <div className="theme-buttons">
+      <button type="button" aria-pressed={!theme} onClick={() => onPick('')}>Todos<small>{total}</small></button>
+      {themes.map((t) => (
+        <button key={t.slug} type="button" aria-pressed={t === theme} onClick={() => onPick(t === theme ? '' : t.slug)}>
+          {t.name}<small>{t.books.length}</small>
+        </button>
+      ))}
+    </div>
   )
 }
