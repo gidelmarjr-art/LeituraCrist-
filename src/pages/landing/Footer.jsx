@@ -13,7 +13,7 @@ export default function Footer({ links }) {
         </div>
         <nav aria-labelledby="rodape-pagina">
           <h2 id="rodape-pagina">{links ? 'Nesta página' : 'Site'}</h2>
-          {links ? links.map(([href, label]) => <a key={href} href={href}>{label}</a>) : <Link to="/landing">Página inicial</Link>}
+          {links ? links.filter(([href]) => href !== '#biblioteca').map(([href, label]) => <a key={href} href={href}>{label}</a>) : <Link to="/landing">Página inicial</Link>}
         </nav>
         <nav aria-labelledby="rodape-livros">
           <h2 id="rodape-livros">Livros</h2>

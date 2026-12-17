@@ -48,6 +48,10 @@
 .top nav { display: flex; gap: 2rem; }
 .top nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--soft); text-decoration: none; transition: color 0.2s; }
 .top nav a:hover { color: var(--ink); }
+.top .spy { position: relative; gap: 0.125rem; }
+.top .spy a { position: relative; padding-inline: 1rem; white-space: nowrap; transition: color 0.3s; }
+.top .spy [aria-current] { color: #fff; }
+.spy-mark { position: absolute; left: 0; top: 3px; bottom: 3px; width: 0; border-radius: 999px; background: var(--ink); opacity: 0; transition: transform 0.55s var(--out), width 0.55s var(--out), opacity 0.3s; }
 .top .cta { justify-self: end; min-height: 44px; padding-inline: 1.2rem; font-size: 0.9375rem; white-space: nowrap; }
 
 /* Capas */
@@ -152,9 +156,13 @@
 .box-spine small { max-width: 92%; overflow: hidden; font-size: calc(var(--t) * 0.19); font-weight: 550; text-overflow: ellipsis; }
 .box-edge { left: calc(50% - var(--t) / 2); width: var(--t); background: repeating-linear-gradient(90deg, #f6f3ea 0 2px, #dcd7c8 2px 3px); transform: rotateY(90deg) translateZ(calc(var(--w, 200px) / 2 - 2px)); }
 .arc-shadow { position: absolute; left: 12%; right: 12%; top: calc(50% + var(--w, 200px) * 0.7); height: calc(var(--w, 200px) * 0.3); border-radius: 50%; background: radial-gradient(closest-side, rgb(15 26 21 / 0.26), transparent); }
-.arc-caption { z-index: 1; display: grid; grid-template-columns: 56px minmax(0, 34rem) 56px; align-items: start; gap: 0.5rem; width: 100%; max-width: 46rem; padding-inline: 1rem; }
-.arc-title { font-size: clamp(1.5rem, 1rem + 1.6vw, 2.375rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1.1; text-wrap: balance; }
+/* O título sempre ocupa duas linhas, encostado embaixo: livros, setas e botão não mudam de altura */
+.arc-caption { --title: clamp(1.5rem, 1rem + 1.6vw, 2.375rem); z-index: 1; display: grid; grid-template-columns: 56px minmax(0, 40rem) 56px; justify-content: center; align-items: start; gap: 0.5rem; width: 100%; max-width: 52rem; padding-inline: 1rem; }
+.arc-title { min-height: 2.42em; align-content: end; font-size: var(--title); font-weight: 600; letter-spacing: -0.04em; line-height: 1.1; text-wrap: balance; }
+.arc-title > span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; padding-bottom: 0.16em; margin-bottom: -0.16em; }
+.arc-caption .bare { margin-top: calc(var(--title) * 1.65 - 24px); border-radius: 50%; }
 .arc-caption .line + .line { margin-top: 0.35rem; color: var(--soft); }
+.arc-caption .line + .line > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: top; }
 .arc-caption .cta { margin-top: 1rem; }
 .bare { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; background: none; transition: transform 0.3s var(--out), opacity 0.3s; }
 .bare .arrow { width: 26px; height: 26px; }
@@ -175,6 +183,16 @@
 .sheet-synopsis { max-width: 34rem; -webkit-line-clamp: 7; }
 .sheet-synopsis, .sheet-actions { animation: up 0.8s var(--out) var(--d) backwards; }
 .sheet-cover { width: min(100%, 56vh); filter: drop-shadow(0 24px 34px rgb(15 26 21 / 0.28)); }
+
+/* Entrada da Biblioteca: paredes de livros que se abrem como portas */
+.doors { scroll-margin-top: var(--head); display: grid; place-items: center; height: calc(100vh - var(--head)); height: calc(100svh - var(--head)); min-height: 540px; overflow: clip; perspective: 1400px; background: var(--ink); color: #fff; }
+.doors-text { display: grid; justify-items: center; gap: 1.5rem; width: min(37%, 44rem); text-align: center; }
+.doors h2 { font-size: clamp(2.5rem, 6vw, 7rem); letter-spacing: -0.055em; }
+.doors-text p { max-width: 27rem; color: #c3cec7; font-size: 1.1875rem; line-height: 1.45; text-wrap: balance; }
+.door { position: absolute; top: 0; bottom: 0; width: 50%; display: grid; grid-template-columns: repeat(3, 1fr); align-items: center; gap: 1rem; padding-inline: 0.5rem; background: #1a2a22; overflow: clip; backface-visibility: hidden; will-change: transform; }
+.door-left { left: 0; transform-origin: 0 50%; }
+.door-right { right: 0; transform-origin: 100% 50%; }
+.door-column { display: grid; gap: 1rem; transform: translateY(calc(var(--slide, 0) * var(--pace) * 9rem)); }
 
 /* Da pilha até você */
 .journey { height: 340vh; background: var(--bg); }
@@ -250,7 +268,7 @@
 .bottom-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 2rem; margin-top: clamp(2rem, 4vw, 3.5rem); }
 .wordmark { display: block; width: 100%; height: 28vw; margin-top: clamp(2.5rem, 6vw, 6rem); touch-action: pan-y; }
 
-@media (max-width: 900px) {
+@media (max-width: 1080px) {
   .top .wrap { grid-template-columns: 1fr auto; }
   .top nav { display: none; }
 }
@@ -272,12 +290,15 @@
   .opened-synopsis { -webkit-line-clamp: 3; }
   .giant { top: 11vh; font-size: 21vw; }
   .arc-caption { grid-template-columns: 48px minmax(0, 1fr) 48px; padding-inline: 0.5rem; }
-  .arc-title { min-height: 2.42em; align-content: end; }
   .sheet-in { grid-template-columns: minmax(0, 1fr); align-content: center; gap: 1.5rem; padding-block: 1.5rem; }
   .sheet-cover { order: -1; width: min(48vw, 30vh); }
   .sheet-synopsis { -webkit-line-clamp: 5; }
   .journey-steps button { padding-inline: 0.8rem; font-size: 0.875rem; }
   .journey-text { min-height: 4.4em; font-size: 1.0625rem; }
+  .doors-text { width: 70%; gap: 1.25rem; }
+  .door { grid-template-columns: repeat(2, 1fr); gap: 0.6rem; }
+  .door-column { gap: 0.6rem; }
+  .door-column:nth-child(3) { display: none; }
   .theme-mini { display: block; order: -1; }
   .theme-list a { gap: 1rem; padding-block: 0.45rem; font-size: clamp(1.5rem, 7vw, 2.75rem); }
   .theme-fan { display: none; }

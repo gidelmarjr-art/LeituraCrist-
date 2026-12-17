@@ -1,10 +1,10 @@
 import { useMemo } from 'react'
-import { Link } from 'react-router-dom'
-import { libraryPath } from '../../lib/site'
 import { usePageTitle } from '../../lib/usePageTitle'
 import Arc from './Arc'
 import { useCollection } from './collection'
+import Doors from './Doors'
 import Journey from './Journey'
+import NavSpy from './NavSpy'
 import Orbit from './Orbit'
 import { Closing, Questions, Themes } from './Sections'
 import Shell from './Shell'
@@ -24,25 +24,21 @@ export default function Landing() {
   const mixed = useMemo(() => interleave(books), [books])
   const ready = mixed.length > 0
   const links = [
-    ...(ready ? [['#favoritos', 'Favoritos'], ['#como-funciona', 'Como funciona'], ['#temas', 'Temas']] : []),
+    ...(ready ? [['#favoritos', 'Favoritos'], ['#biblioteca', 'Biblioteca'], ['#como-funciona', 'Como funciona'], ['#temas', 'Temas']] : []),
     ['#perguntas', 'Perguntas'],
   ]
 
   return (
     <Shell
       links={links}
-      middle={
-        <nav aria-label="Principal">
-          <Link to={libraryPath}>Biblioteca</Link>
-          {links.map(([href, label]) => <a key={href} href={href}>{label}</a>)}
-        </nav>
-      }
+      middle={<NavSpy links={links} />}
     >
       <Orbit books={mixed} themes={themes} total={books.length} />
       {status === 'error' && (
         <div className="wrap load-error" role="alert"><p>{error}</p><button type="button" className="cta" onClick={reload}>Tentar de novo</button></div>
       )}
       {ready && <Arc books={mixed} />}
+      {ready && <Doors books={mixed} themes={themes} />}
       {ready && <Journey books={mixed} />}
       {ready && <Themes themes={themes} />}
       <Questions />
