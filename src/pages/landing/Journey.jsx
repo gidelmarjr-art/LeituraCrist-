@@ -12,7 +12,8 @@ const COUNT = 9
 const MIDDLE = 4
 const WILD = [-17, 11, -6, 15, -3, 8, -13, 5, 19]
 
-// As mesmas capas passam por três arranjos conforme a rolagem: pilha, estante e destaque.
+// A cena começa com a pilha pronta; a rolagem abre os livros na estante e depois
+// deixa um em destaque. Nenhum livro passa pela área do texto.
 export default function Journey({ books }) {
   const section = useRef(null)
   const stage = useRef(null)
@@ -23,24 +24,22 @@ export default function Journey({ books }) {
 
   useFrame(section, () => {
     const p = pinProgress(section.current)
-    const now = p < 0.34 ? 0 : p < 0.7 ? 1 : 2
+    const now = p < 0.2 ? 0 : p < 0.66 ? 1 : 2
     if (now !== step) setStep(now)
     const { offsetWidth: w, offsetHeight: h } = stage.current
     const cover = Math.min(h * 0.45, w * 0.4)
     const slot = Math.min(Math.max(w * 0.92 / COUNT, cover * 0.5), cover * 0.72)
     stage.current.style.setProperty('--w', `${cover}px`)
-    board.current.style.transform = `translateY(${(slot * 0.71).toFixed(1)}px) scaleX(${(phase(p, 0.3, 0.46) * (1 - phase(p, 0.64, 0.74))).toFixed(3)})`
+    board.current.style.transform = `translateY(${(slot * 0.71).toFixed(1)}px) scaleX(${(phase(p, 0.18, 0.36) * (1 - phase(p, 0.58, 0.7))).toFixed(3)})`
     items.current.forEach((element, i) => {
       if (!element) return
       const side = i - MIDDLE
-      // Pilha: um livro cai depois do outro. O do meio cai por último.
       const order = i === MIDDLE ? COUNT - 1 : i < MIDDLE ? i : i - 1
-      const fall = 1 - phase(p, order * 0.022, 0.08 + order * 0.022)
-      const row = phase(p, 0.3 + Math.abs(side) * 0.012, 0.44 + Math.abs(side) * 0.012)
-      const end = phase(p, 0.64, 0.84)
+      const row = phase(p, 0.06 + (MIDDLE - Math.abs(side)) * 0.015, 0.3 + (MIDDLE - Math.abs(side)) * 0.015)
+      const end = phase(p, 0.58, 0.84)
       let x = mix(WILD[i] * cover * 0.011, side * slot, row)
-      let y = mix(WILD[(i + 3) % COUNT] * cover * 0.006 - fall * h, 0, row)
-      let turn = mix(WILD[i] + fall * 40, 0, row)
+      let y = mix(WILD[(i + 3) % COUNT] * cover * 0.006, 0, row)
+      let turn = mix(WILD[i], 0, row)
       let scale = mix(1, (slot * 0.93) / cover, row)
       let opacity = 1
       if (i === MIDDLE) {
@@ -66,7 +65,7 @@ export default function Journey({ books }) {
           <RevealTitle text="Como um livro chega até você" />
           <div className="journey-steps" role="group" aria-label="Passos">
             {STEPS.map(([title], i) => (
-              <button key={title} type="button" aria-pressed={i === step} onClick={() => scrollToPin(section.current, [0.26, 0.56, 1][i])}>{title}</button>
+              <button key={title} type="button" aria-pressed={i === step} onClick={() => scrollToPin(section.current, [0, 0.46, 1][i])}>{title}</button>
             ))}
           </div>
           <p className="line journey-text" aria-live="polite"><span key={step}>{STEPS[step][1]}</span></p>

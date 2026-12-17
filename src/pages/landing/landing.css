@@ -177,7 +177,7 @@
 .sheet-cover { width: min(100%, 56vh); filter: drop-shadow(0 24px 34px rgb(15 26 21 / 0.28)); }
 
 /* Da pilha até você */
-.journey { height: 420vh; background: var(--bg); }
+.journey { height: 340vh; background: var(--bg); }
 .journey .pin { display: grid; grid-template-rows: auto 1fr; }
 .journey-head { position: relative; z-index: 10; display: grid; justify-items: center; gap: 1.4rem; padding-top: 5vh; text-align: center; }
 .journey-steps { display: flex; gap: 4px; padding: 5px; border-radius: 999px; background: #e9efe8; }
