@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
-import { api } from '../lib/api'
+import { api } from '../data/api'
 
 // Conta cada página uma vez por visita (aba aberta). O painel não entra na conta.
 export default function CountVisit() {

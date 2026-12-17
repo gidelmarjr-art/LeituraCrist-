@@ -1,8 +1,8 @@
 import { useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { fullSite } from '../lib/site'
-import Cover from './Cover'
-import ThemeToggle from './ThemeToggle'
+import { fullSite } from '../../config/site'
+import Cover from '../../components/Cover'
+import ThemeToggle from '../../components/ThemeToggle'
 
 // Painel verde com o molde selo, título, texto e o livro em 3D.
 export default function BookStage({ title, text, book, category, spin = false }) {

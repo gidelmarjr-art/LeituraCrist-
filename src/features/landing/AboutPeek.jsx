@@ -2,8 +2,8 @@ import '@fontsource-variable/schibsted-grotesk/wght-italic.css'
 import { Link } from 'react-router-dom'
 import Arrow from '../../components/Arrow'
 import { FACTS } from '../about/facts'
-import Face from './Face'
-import Reveal from './Reveal'
+import Face from '../site/Face'
+import Reveal from '../site/Reveal'
 
 // Um quadro por fato: cor do fundo e, para cada livro, posição (%), largura (%) e inclinação.
 const TILES = [

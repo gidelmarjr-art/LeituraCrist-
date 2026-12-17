@@ -1,4 +1,4 @@
-import { useAppData } from '../lib/AppData'
+import { useAppData } from '../data/AppData'
 
 // Mostra carregamento ou erro do acervo; com os livros prontos, mostra o conteúdo.
 export default function CatalogStatus({ children }) {

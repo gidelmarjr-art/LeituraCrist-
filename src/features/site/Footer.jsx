@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { libraryPath } from '../../lib/site'
+import { libraryPath } from '../../config/site'
 import { clamp, isStill, smooth, useFrame } from './motion'
 
 export default function Footer({ links }) {

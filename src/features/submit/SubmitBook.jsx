@@ -1,11 +1,11 @@
 import { useState } from 'react'
-import Arrow from '../components/Arrow'
-import BookStage from '../components/BookStage'
-import CatalogStatus from '../components/CatalogStatus'
-import { isDemo } from '../lib/api'
-import { useAppData } from '../lib/AppData'
-import { missingConfig } from '../lib/supabase'
-import { usePageTitle } from '../lib/usePageTitle'
+import Arrow from '../../components/Arrow'
+import BookStage from './BookStage'
+import CatalogStatus from '../../components/CatalogStatus'
+import { isDemo } from '../../data/api'
+import { useAppData } from '../../data/AppData'
+import { missingConfig } from '../../data/supabase'
+import { usePageTitle } from '../../hooks/usePageTitle'
 import { Form } from './BookForm'
 
 // Página única da fase atual: quem abre o link cadastra, sem login.

@@ -1,8 +1,8 @@
 import { Link, useLocation, useViewTransitionState } from 'react-router-dom'
-import { houseFavorites, libraryPath } from '../../lib/site'
+import { houseFavorites, libraryPath } from '../../config/site'
 import { normalize } from '../../lib/books'
-import Face from '../landing/Face'
-import Reveal from '../landing/Reveal'
+import Face from '../site/Face'
+import Reveal from '../site/Reveal'
 
 const favorites = new Set(houseFavorites.map(normalize))
 

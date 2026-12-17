@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
-import { useAppData } from '../lib/AppData'
-import { clothStyle } from '../lib/books'
+import { useAppData } from '../../data/AppData'
+import { clothStyle } from '../../lib/books'
 
 const MAX = 18
 

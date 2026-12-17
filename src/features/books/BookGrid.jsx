@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
-import { useAppData } from '../lib/AppData'
-import Cover from './Cover'
+import { useAppData } from '../../data/AppData'
+import Cover from '../../components/Cover'
 
 export default function BookGrid({ books, actions }) {
   const { categoryOf } = useAppData()

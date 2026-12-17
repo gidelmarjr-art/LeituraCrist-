@@ -1,5 +1,5 @@
 import { Navigate, Outlet, useLocation } from 'react-router-dom'
-import { useAppData } from '../lib/AppData'
+import { useAppData } from '../../data/AppData'
 
 export default function RequireUser() {
   const { user } = useAppData()

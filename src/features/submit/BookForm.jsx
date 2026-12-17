@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import Arrow from '../components/Arrow'
-import BookStage from '../components/BookStage'
-import CatalogStatus from '../components/CatalogStatus'
-import { useAppData } from '../lib/AppData'
-import { bookKey, clothStyle, isHttpUrl, normalize } from '../lib/books'
-import { usePageTitle } from '../lib/usePageTitle'
-import NotFound from './NotFound'
+import Arrow from '../../components/Arrow'
+import BookStage from './BookStage'
+import CatalogStatus from '../../components/CatalogStatus'
+import { useAppData } from '../../data/AppData'
+import { bookKey, clothStyle, isHttpUrl, normalize } from '../../lib/books'
+import { usePageTitle } from '../../hooks/usePageTitle'
+import NotFound from '../books/NotFound'
 
 const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp']
 const MAX_IMAGE = 3 * 1024 * 1024

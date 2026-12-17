@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import Arrow from '../../components/Arrow'
-import Face from './Face'
-import Reveal, { RevealTitle } from './Reveal'
+import Face from '../site/Face'
+import Reveal, { RevealTitle } from '../site/Reveal'
 
 const QUESTIONS = [
   ['Para quem procura um livro', [

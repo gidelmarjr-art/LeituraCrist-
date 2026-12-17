@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import Arrow from '../../components/Arrow'
 import ThemeToggle from '../../components/ThemeToggle'
-import { libraryPath } from '../../lib/site'
+import { libraryPath } from '../../config/site'
 import { useActive } from './NavSpy'
 
 const PAGES = [['/landing', 'Início'], [libraryPath, 'Biblioteca'], ['/sobre', 'Sobre']]

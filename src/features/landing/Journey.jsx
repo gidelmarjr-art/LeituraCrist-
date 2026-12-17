@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
-import Face from './Face'
-import { mix, phase, pinProgress, scrollToPin, useFrame } from './motion'
-import { RevealTitle } from './Reveal'
+import Face from '../site/Face'
+import { mix, phase, pinProgress, scrollToPin, useFrame } from '../site/motion'
+import { RevealTitle } from '../site/Reveal'
 
 const STEPS = [
   ['Alguém indica', 'Uma pessoa cristã lê um livro que fez diferença na sua caminhada e quer que outros também o conheçam. Ela abre o formulário e informa o título, o autor e o tema. Se quiser, acrescenta a sinopse e a capa, sem criar conta e sem dizer o nome.'],

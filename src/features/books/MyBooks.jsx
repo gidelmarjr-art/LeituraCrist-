@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom'
-import BookGrid from '../components/BookGrid'
-import CatalogStatus from '../components/CatalogStatus'
-import DeleteBook from '../components/DeleteBook'
-import { useAppData } from '../lib/AppData'
-import { usePageTitle } from '../lib/usePageTitle'
+import BookGrid from './BookGrid'
+import CatalogStatus from '../../components/CatalogStatus'
+import DeleteBook from './DeleteBook'
+import { useAppData } from '../../data/AppData'
+import { usePageTitle } from '../../hooks/usePageTitle'
 
 export default function MyBooks() {
   usePageTitle('Meus cadastros')

@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { Navigate, useLocation } from 'react-router-dom'
-import { api, isDemo } from '../lib/api'
-import { useAppData } from '../lib/AppData'
-import { usePageTitle } from '../lib/usePageTitle'
+import { api, isDemo } from '../../data/api'
+import { useAppData } from '../../data/AppData'
+import { usePageTitle } from '../../hooks/usePageTitle'
 
 export default function Login() {
   const { user } = useAppData()

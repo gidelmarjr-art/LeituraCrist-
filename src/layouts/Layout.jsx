@@ -1,7 +1,7 @@
 import { Link, NavLink, Outlet, ScrollRestoration } from 'react-router-dom'
-import { api, isDemo } from '../lib/api'
-import { useAppData } from '../lib/AppData'
-import ThemeToggle from './ThemeToggle'
+import { api, isDemo } from '../data/api'
+import { useAppData } from '../data/AppData'
+import ThemeToggle from '../components/ThemeToggle'
 
 export default function Layout() {
   const { user } = useAppData()

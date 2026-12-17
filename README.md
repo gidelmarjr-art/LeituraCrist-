@@ -63,6 +63,36 @@ Alguém indica, o livro vai para a estante e encontra o próximo leitor. Para in
   </tr>
 </table>
 
+## Como o código está organizado
+
+Cada área do site tem a sua pasta em `features`, com as telas, os estilos e as partes que só ela usa. O que é comum a mais de uma área fica fora dela.
+
+```
+src/
+├── main.jsx            liga o app
+├── app/                rotas e contagem de visitas
+├── config/             ajustes do site: favoritos da casa, autor, fase atual
+├── data/               acesso ao Supabase, modo demonstração e estado compartilhado
+├── hooks/              hooks reutilizáveis
+├── lib/                regras puras: livros, busca, tema claro e escuro
+├── components/         peças usadas em várias áreas: capa, seta, botão de tema
+├── layouts/            moldura das páginas do formulário
+├── styles/             estilo global
+└── features/
+    ├── site/           base do site público: topo, menu, rodapé e animações
+    ├── landing/        apresentação: órbita, favoritos, portas, como funciona
+    ├── library/        Biblioteca e página de cada livro
+    ├── about/          página Sobre
+    ├── submit/         formulário de indicação
+    ├── books/          lista de livros cadastrados
+    ├── panel/          painel com estatísticas e aprovação das indicações
+    └── auth/           entrada com conta
+
+supabase/migrations/    banco de dados, regras de acesso e histórico de mudanças
+public/capas/           capas dos livros
+docs/imagens/           imagens deste README
+```
+
 ## Quem fez
 
 Criado e desenvolvido por **Gidelmar Júnior**, um jovem cristão com o desejo de aproximar pessoas de Cristo através dos livros.

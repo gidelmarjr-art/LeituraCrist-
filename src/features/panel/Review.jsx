@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import Cover from '../../components/Cover'
-import { api } from '../../lib/api'
+import { api } from '../../data/api'
 import { bookKey, filterBooks, normalize } from '../../lib/books'
 import { ago } from './stats'
 

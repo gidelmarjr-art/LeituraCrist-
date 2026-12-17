@@ -1,7 +1,7 @@
-import BookList from '../components/BookList'
-import CatalogStatus from '../components/CatalogStatus'
-import { useBookFilter } from '../lib/useBookFilter'
-import { usePageTitle } from '../lib/usePageTitle'
+import BookList from './BookList'
+import CatalogStatus from '../../components/CatalogStatus'
+import { useBookFilter } from '../../hooks/useBookFilter'
+import { usePageTitle } from '../../hooks/usePageTitle'
 
 export default function RegisteredBooks() {
   usePageTitle('Livros cadastrados')

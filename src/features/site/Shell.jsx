@@ -1,5 +1,5 @@
 import '@fontsource-variable/schibsted-grotesk'
-import './landing.css'
+import './site.css'
 import { Link } from 'react-router-dom'
 import Arrow from '../../components/Arrow'
 import ThemeToggle from '../../components/ThemeToggle'

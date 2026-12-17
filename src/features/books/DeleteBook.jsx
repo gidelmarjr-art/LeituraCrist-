@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { useAppData } from '../lib/AppData'
+import { useAppData } from '../../data/AppData'
 
 export default function DeleteBook({ book, onDeleted }) {
   const { deleteBook } = useAppData()

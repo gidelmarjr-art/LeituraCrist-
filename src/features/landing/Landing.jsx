@@ -1,14 +1,15 @@
+import './landing.css'
 import { useMemo } from 'react'
-import { usePageTitle } from '../../lib/usePageTitle'
+import { usePageTitle } from '../../hooks/usePageTitle'
 import AboutPeek from './AboutPeek'
 import Arc from './Arc'
-import { useCollection } from './collection'
+import { useCollection } from '../site/collection'
 import Doors from './Doors'
 import Journey from './Journey'
-import NavSpy from './NavSpy'
+import NavSpy from '../site/NavSpy'
 import Orbit from './Orbit'
 import { Closing, Questions } from './Sections'
-import Shell from './Shell'
+import Shell from '../site/Shell'
 
 // Intercala os livros com capa enviada e os de capa desenhada, começando pelos primeiros.
 function interleave(books) {

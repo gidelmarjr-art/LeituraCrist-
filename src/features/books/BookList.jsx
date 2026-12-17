@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
-import { useAppData } from '../lib/AppData'
-import { fullSite } from '../lib/site'
+import { useAppData } from '../../data/AppData'
+import { fullSite } from '../../config/site'
 import BookGrid from './BookGrid'
 
 // Filtro por categoria, contagem e grade. Recebe o resultado de useBookFilter.

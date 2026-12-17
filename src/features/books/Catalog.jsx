@@ -1,9 +1,9 @@
-import BookList from '../components/BookList'
-import CatalogStatus from '../components/CatalogStatus'
-import Shelf from '../components/Shelf'
-import { useAppData } from '../lib/AppData'
-import { useBookFilter } from '../lib/useBookFilter'
-import { usePageTitle } from '../lib/usePageTitle'
+import BookList from './BookList'
+import CatalogStatus from '../../components/CatalogStatus'
+import Shelf from './Shelf'
+import { useAppData } from '../../data/AppData'
+import { useBookFilter } from '../../hooks/useBookFilter'
+import { usePageTitle } from '../../hooks/usePageTitle'
 
 export default function Catalog() {
   usePageTitle()

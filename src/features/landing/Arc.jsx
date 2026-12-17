@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import Arrow from "../../components/Arrow";
-import { libraryPath } from "../../lib/site";
-import { favoritesOf } from "./collection";
-import Face, { useSpine } from "./Face";
-import { clamp, isStill, smooth, useFrame } from "./motion";
-import { RevealTitle } from "./Reveal";
+import { libraryPath } from "../../config/site";
+import { favoritesOf } from "../site/collection";
+import Face, { useSpine } from "../site/Face";
+import { clamp, isStill, smooth, useFrame } from "../site/motion";
+import { RevealTitle } from "../site/Reveal";
 
 const MAX = 10; // favoritos mostrados no arco
 const MIN = 9; // com menos livros que isso, a lista se repete para preencher os lados

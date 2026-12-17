@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Arrow from '../../components/Arrow'
-import { libraryPath } from '../../lib/site'
-import Face, { useSpine } from './Face'
-import { clamp, isStill, useFrame } from './motion'
+import { libraryPath } from '../../config/site'
+import Face, { useSpine } from '../site/Face'
+import { clamp, isStill, useFrame } from '../site/motion'
 
 const SPEED = 0.016 // voltas por segundo
 

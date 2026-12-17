@@ -1,10 +1,10 @@
 import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import Arrow from '../../components/Arrow'
-import { libraryPath } from '../../lib/site'
-import Face from './Face'
-import { isStill, mix, phase, useFrame } from './motion'
-import { RevealTitle } from './Reveal'
+import { libraryPath } from '../../config/site'
+import Face from '../site/Face'
+import { isStill, mix, phase, useFrame } from '../site/motion'
+import { RevealTitle } from '../site/Reveal'
 
 const COLUMNS = 3
 const ROWS = 6

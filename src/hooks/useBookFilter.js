@@ -1,6 +1,6 @@
 import { useSearchParams } from 'react-router-dom'
-import { useAppData } from './AppData'
-import { filterBooks } from './books'
+import { useAppData } from '../data/AppData'
+import { filterBooks } from '../lib/books'
 
 // Busca e filtro ficam na URL: dá para compartilhar e voltar sem perder.
 export function useBookFilter() {

@@ -1,5 +1,5 @@
 import { Link, Outlet } from 'react-router-dom'
-import ThemeToggle from './ThemeToggle'
+import ThemeToggle from '../components/ThemeToggle'
 
 // Cabeçalho das páginas de consulta enquanto o site é só o formulário.
 export default function SimpleLayout() {

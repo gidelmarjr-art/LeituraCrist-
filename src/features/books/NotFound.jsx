@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
-import { catalogPath } from '../lib/site'
-import { usePageTitle } from '../lib/usePageTitle'
+import { catalogPath } from '../../config/site'
+import { usePageTitle } from '../../hooks/usePageTitle'
 
 export default function NotFound() {
   usePageTitle('Não encontrado')

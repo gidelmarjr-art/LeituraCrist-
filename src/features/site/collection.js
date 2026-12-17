@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
-import { useAppData } from '../../lib/AppData'
-import { houseFavorites } from '../../lib/site'
+import { useAppData } from '../../data/AppData'
+import { houseFavorites } from '../../config/site'
 
 const plain = (text) => text.trim().toLowerCase()
 
