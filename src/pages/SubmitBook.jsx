@@ -47,12 +47,13 @@ function Submitted({ book, onAgain }) {
   const category = categoryOf(book)
   return (
     <div className="split">
-      <BookStage spin title="Livro cadastrado" text="Obrigado pela indicação! Ela já está guardada no acervo." book={book} category={category} />
+      <BookStage spin title="Indicação enviada" text="Obrigado! Vamos analisar o livro e, depois de aprovado, ele aparece na Biblioteca." book={book} category={category} />
       <div className="panels panels-center">
         <section className="panel a-up" style={{ '--d': '0.3s' }} role="status">
           <h2>{book.title}</h2>
           <p>{book.author}</p>
           <p className="hint">{category?.name ?? book.custom_category}</p>
+          <p className="review-note">Aguardando análise</p>
           <button type="button" className="button" onClick={onAgain}>Indicar outro livro<Arrow /></button>
         </section>
       </div>

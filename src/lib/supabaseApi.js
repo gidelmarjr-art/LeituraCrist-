@@ -18,7 +18,7 @@ const AUTH_MESSAGES = {
 
 function unwrap({ data, error }) {
   // Violação do índice único: alguém cadastrou o mesmo livro antes.
-  if (error?.code === '23505') throw new Error('Este livro já está cadastrado.')
+  if (error?.code === '23505') throw new Error('Este livro já está no acervo ou aguardando análise.')
   if (error) {
     console.error(error)
     throw new Error('Não foi possível falar com o acervo. Verifique a conexão e tente de novo.')
@@ -38,12 +38,22 @@ async function listBooks() {
       await supabase
         .from('books')
         .select('*')
+        .eq('status', 'aprovado')
         .order('created_at', { ascending: false })
         .order('id')
         .range(books.length, books.length + PAGE - 1),
     )
     books.push(...page)
     if (page.length < PAGE) return books
+  }
+}
+
+async function listAll(table, shape) {
+  const rows = []
+  for (;;) {
+    const page = unwrap(await shape(supabase.from(table).select('*')).range(rows.length, rows.length + PAGE - 1))
+    rows.push(...page)
+    if (page.length < PAGE) return rows
   }
 }
 
@@ -102,15 +112,44 @@ export const supabaseApi = {
     const row = uploaded ? { ...values, cover_url: uploaded } : values
     let saved
     try {
-      const query = book
-        ? supabase.from('books').update(row).eq('id', book.id)
-        : supabase.from('books').insert(row)
-      saved = unwrap(await query.select().single())
+      if (book) {
+        saved = unwrap(await supabase.from('books').update(row).eq('id', book.id).select().single())
+      } else {
+        // Livro novo entra pendente e o público não lê pendentes: grava sem pedir a linha de volta.
+        unwrap(await supabase.from('books').insert(row))
+        saved = { ...row, status: 'pendente', created_at: new Date().toISOString() }
+      }
     } catch (error) {
       if (uploaded) await removeCover(uploaded)
       throw error
     }
     if (book && book.cover_url !== saved.cover_url) await removeCover(book.cover_url)
+    return saved
+  },
+
+  // Conta a abertura de uma página. Só o painel lê os totais.
+  countView(path) {
+    supabase.rpc('count_view', { page: path }).then(({ error }) => error && console.warn('Visita não contada:', error.message))
+  },
+
+  // Painel ------------------------------------------------------------------
+  async isAdmin() {
+    return unwrap(await supabase.rpc('is_admin'))
+  },
+
+  async loadPanel() {
+    const since = new Date(Date.now() - 90 * 864e5).toISOString().slice(0, 10)
+    const [categories, books, views] = await Promise.all([
+      supabase.from('categories').select('*').order('name').then(unwrap),
+      listAll('books', (q) => q.order('created_at', { ascending: false }).order('id')),
+      listAll('page_views', (q) => q.gte('day', since).order('day')),
+    ])
+    return { categories, books, views }
+  },
+
+  async setStatus(book, status) {
+    const [saved] = unwrap(await supabase.from('books').update({ status }).eq('id', book.id).select())
+    if (!saved) throw new Error('Sem permissão para mudar este livro.')
     return saved
   },
 

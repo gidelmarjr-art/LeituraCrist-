@@ -38,7 +38,7 @@ export function AppDataProvider({ children }) {
           ...current,
           books: options.book
             ? current.books.map((b) => (b.id === saved.id ? saved : b))
-            : [saved, ...current.books],
+            : saved.status === 'pendente' ? current.books : [saved, ...current.books],
         }))
         return saved
       },

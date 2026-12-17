@@ -4,6 +4,7 @@ import './styles.css'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { createBrowserRouter, Navigate, Outlet, RouterProvider, ScrollRestoration } from 'react-router-dom'
+import CountVisit from './components/CountVisit'
 import Layout from './components/Layout'
 import RequireUser from './components/RequireUser'
 import SimpleLayout from './components/SimpleLayout'
@@ -25,9 +26,10 @@ const page = (load) => ({ lazy: async () => ({ Component: (await load()).default
 // Fase atual: formulário aberto e lista de livros cadastrados (ver lib/site.js).
 const formRoutes = [
   {
-    element: <><Outlet /><ScrollRestoration /></>,
+    element: <><Outlet /><ScrollRestoration /><CountVisit /></>,
     children: [
       { path: '/', element: <SubmitBook /> },
+      { path: '/painel', ...page(() => import('./pages/panel/Panel')) },
       { path: '/landing', ...page(() => import('./pages/landing/Landing')) },
       { path: '/sobre', ...page(() => import('./pages/about/About')) },
       { path: '/biblioteca', ...page(() => import('./pages/library/Library')) },

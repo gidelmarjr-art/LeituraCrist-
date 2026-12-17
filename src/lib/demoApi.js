@@ -3,6 +3,9 @@ import { mockBooks, mockCategories } from './mockData'
 
 const BOOKS = 'leitura-em-cristo:livros'
 const USER = 'leitura-em-cristo:usuario'
+const VIEWS = 'leitura-em-cristo:visitas'
+// Livros de exemplo não têm situação: contam como aprovados.
+const approved = (book) => (book.status ?? 'aprovado') === 'aprovado'
 const listeners = new Set()
 
 const read = (key, fallback) => JSON.parse(localStorage.getItem(key)) ?? fallback
@@ -53,8 +56,35 @@ export const demoApi = {
   async loadCatalog() {
     return {
       categories: [...mockCategories].sort((a, b) => a.name.localeCompare(b.name, 'pt-BR')),
-      books: read(BOOKS, mockBooks),
+      books: read(BOOKS, mockBooks).filter(approved),
     }
+  },
+
+  countView(path) {
+    const views = read(VIEWS, {})
+    const key = `${new Date().toISOString().slice(0, 10)}|${path}`
+    views[key] = (views[key] ?? 0) + 1
+    localStorage.setItem(VIEWS, JSON.stringify(views))
+  },
+
+  // Na demonstração qualquer conta entra no painel.
+  async isAdmin() {
+    return true
+  },
+
+  async loadPanel() {
+    const views = Object.entries(read(VIEWS, {})).map(([key, total]) => {
+      const [day, path] = key.split('|')
+      return { day, path, views: total }
+    })
+    const books = read(BOOKS, mockBooks).map((b) => ({ ...b, status: b.status ?? 'aprovado' }))
+    return { ...(await demoApi.loadCatalog()), books, views }
+  },
+
+  async setStatus(book, status) {
+    const saved = { ...book, status, reviewed_at: new Date().toISOString() }
+    writeBooks(read(BOOKS, mockBooks).map((b) => (b.id === book.id ? saved : b)))
+    return saved
   },
 
   async saveBook(values, { book, coverFile, user }) {
@@ -63,7 +93,7 @@ export const demoApi = {
     const now = new Date().toISOString()
     const saved = book
       ? { ...book, ...row, updated_at: now }
-      : { ...row, id: crypto.randomUUID(), created_by: user?.id ?? null, created_at: now, updated_at: now }
+      : { ...row, status: 'pendente', id: crypto.randomUUID(), created_by: user?.id ?? null, created_at: now, updated_at: now }
     writeBooks(book ? books.map((b) => (b.id === book.id ? saved : b)) : [saved, ...books])
     return saved
   },

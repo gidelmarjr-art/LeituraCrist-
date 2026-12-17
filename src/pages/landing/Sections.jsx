@@ -13,6 +13,7 @@ const QUESTIONS = [
   ]],
   ['Para quem quer indicar', [
     ['O que preciso para indicar um livro?', 'O título, o autor e a categoria. A sinopse, a capa e um link são opcionais, mas ajudam quem está escolhendo.'],
+    ['O livro aparece no site na hora?', 'Não. Cada indicação passa por uma análise antes de entrar na Biblioteca. Depois de aprovada, ela aparece para todos.'],
     ['Meu nome aparece na indicação?', 'Não. O formulário não pede nome, e-mail nem telefone.'],
     ['E se o livro já estiver na estante?', 'O formulário avisa na hora e mostra o livro que já existe. O mesmo título com o mesmo autor não entra duas vezes.'],
     ['Não achei a categoria certa. E agora?', 'Escolha “Outra” no formulário e escreva a categoria que combina com o livro.'],
